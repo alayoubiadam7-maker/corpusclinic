@@ -1,15 +1,3 @@
-  // Photos : si le fichier manque, l'emplacement indique quel fichier ajouter
-  document.querySelectorAll('.photo img').forEach(function (img) {
-    function vide() {
-      var fig = img.parentNode;
-      fig.classList.add('vide');
-      fig.querySelector('figcaption').textContent = 'صورة تُضاف لاحقًا: ' + img.getAttribute('data-attendu');
-      img.remove();
-    }
-    if (img.complete && img.naturalWidth === 0) vide();
-    else img.addEventListener('error', vide);
-  });
-
   // Ouvert ou fermé, à l'heure de Sousse
   (function () {
     try {
@@ -22,11 +10,11 @@
       var heure = parseInt(v.hour, 10) % 24;
       var ouvert = jour >= 1 && jour <= 6 && heure >= 8 && heure < 20;
       var texte;
-      if (ouvert) texte = "مفتوح حتى الساعة 20:00";
-      else if (jour >= 1 && jour <= 6 && heure < 8) texte = "مغلق، يفتح على الساعة 8:00";
-      else if (jour === 6 || jour === 0 && heure < 24 && jour !== 0) texte = "مغلق، يفتح يوم الاثنين على الساعة 8:00";
-      else if (jour === 0) texte = "مغلق، يفتح يوم الاثنين على الساعة 8:00";
-      else texte = "مغلق، يفتح غدًا على الساعة 8:00";
+      if (ouvert) texte = "Ouvert jusqu'à 20h";
+      else if (jour >= 1 && jour <= 6 && heure < 8) texte = "Fermé, ouvre à 8h";
+      else if (jour === 6 || jour === 0 && heure < 24 && jour !== 0) texte = "Fermé, ouvre lundi à 8h";
+      else if (jour === 0) texte = "Fermé, ouvre lundi à 8h";
+      else texte = "Fermé, ouvre demain à 8h";
       document.getElementById('etat').textContent = texte;
       document.getElementById('pastille').classList.add(ouvert ? 'ouvert' : 'ferme');
       var ligne = document.querySelector('#horaires tr[data-jour="' + jour + '"]');
@@ -51,7 +39,7 @@
     for (var m = 8 * 60; m <= 19 * 60 + 30; m += 30) {
       var o = document.createElement('option');
       o.value = ('0' + Math.floor(m / 60)).slice(-2) + 'h' + ('0' + (m % 60)).slice(-2);
-      o.textContent = o.value.replace('h', ':');
+      o.textContent = o.value;
       heure.appendChild(o);
     }
     var auj = new Date();
@@ -72,7 +60,7 @@
         if (!o.value) return;
         var plein = occupes.indexOf(o.value) !== -1;
         o.disabled = plein;
-        o.textContent = o.value.replace('h', ':') + (plein ? ' (محجوز)' : '');
+        o.textContent = o.value + (plein ? ' (complet)' : '');
         if (plein) { pris++; if (o.selected) heure.value = ''; }
       });
       return pris;
@@ -82,25 +70,25 @@
       marquer([]); info.textContent = '';
       var v = date.value;
       if (!AGENDA_URL || !v || v < date.min) return;
-      if (estDimanche(v)) { info.textContent = 'العيادة مغلقة يوم الأحد.'; return; }
+      if (estDimanche(v)) { info.textContent = 'La clinique est fermée le dimanche.'; return; }
       var n = ++demande;
-      info.textContent = 'جارٍ التحقق من الساعات المتاحة';
+      info.textContent = 'Vérification des heures libres';
       fetch(AGENDA_URL + '?date=' + encodeURIComponent(v))
         .then(function (r) { return r.json(); })
         .then(function (r) {
           if (n !== demande) return;
           if (!r || !r.ok) {
-            info.textContent = "تعذّر التحقق من الساعات المتاحة. سنؤكد لك الساعة عبر الهاتف.";
+            info.textContent = "Les heures libres n'ont pas pu être vérifiées. Nous confirmerons l'heure par téléphone.";
             return;
           }
           var total = heure.options.length - 1;
           var pris = marquer(r.ok ? r.occupes : []);
-          info.textContent = pris === 0 ? 'كل الساعات متاحة في هذا اليوم.'
-            : pris >= total ? 'هذا اليوم محجوز بالكامل. اختر يومًا آخر.'
-            : 'الساعات التي تحمل عبارة « محجوز » غير متاحة.';
+          info.textContent = pris === 0 ? 'Toutes les heures sont libres ce jour-là.'
+            : pris >= total ? 'Ce jour est complet. Choisissez un autre jour.'
+            : 'Les heures marquées « complet » sont déjà prises.';
         })
         .catch(function () {
-          if (n === demande) info.textContent = "تعذّر التحقق من الساعات المتاحة. سنؤكد لك الساعة عبر الهاتف.";
+          if (n === demande) info.textContent = "Les heures libres n'ont pas pu être vérifiées. Nous confirmerons l'heure par téléphone.";
         });
     }
     date.addEventListener('change', chargerDispos);
@@ -115,19 +103,19 @@
         date: form.date.value,
         heure: form.heure.value
       };
-      if (!d.nom) return dire('أدخل اسمك ولقبك.', 'erreur');
-      if (d.telephone.replace(/\D/g, '').length < 8) return dire('أدخل رقم هاتف صحيحًا يتكوّن من 8 أرقام على الأقل.', 'erreur');
-      if (!d.soin) return dire('اختر العلاج.', 'erreur');
-      if (!d.date) return dire('اختر اليوم.', 'erreur');
-      if (d.date < date.min) return dire('هذا اليوم قد مضى. اختر تاريخًا قادمًا.', 'erreur');
-      if (estDimanche(d.date)) return dire('العيادة مغلقة يوم الأحد. اختر يومًا من الاثنين إلى السبت.', 'erreur');
-      if (!d.heure) return dire('اختر ساعة متاحة بين 8:00 و19:30.', 'erreur');
-      if (!document.getElementById('rdv-accord').checked) return dire('ضع علامة في الخانة لقبول مكالمة التأكيد.', 'erreur');
+      if (!d.nom) return dire('Indiquez votre nom et votre prénom.', 'erreur');
+      if (d.telephone.replace(/\D/g, '').length < 8) return dire('Indiquez un numéro de téléphone valide, avec au moins 8 chiffres.', 'erreur');
+      if (!d.soin) return dire('Choisissez un soin.', 'erreur');
+      if (!d.date) return dire('Choisissez un jour.', 'erreur');
+      if (d.date < date.min) return dire('Ce jour est déjà passé. Choisissez une date à venir.', 'erreur');
+      if (estDimanche(d.date)) return dire('La clinique est fermée le dimanche. Choisissez un jour du lundi au samedi.', 'erreur');
+      if (!d.heure) return dire('Choisissez une heure libre entre 8h et 19h30.', 'erreur');
+      if (!document.getElementById('rdv-accord').checked) return dire("Cochez la case pour accepter l'appel de confirmation.", 'erreur');
 
       var p = d.date.split('-');
       var jour = p[2] + '/' + p[1] + '/' + p[0];
 
-      bouton.disabled = true; bouton.textContent = 'جارٍ الإرسال';
+      bouton.disabled = true; bouton.textContent = 'Envoi en cours';
       d.site_web = form.site_web ? form.site_web.value : '';
       d.duree = String(Date.now() - ouvertA);
       fetch(AGENDA_URL, { method: 'POST', body: new URLSearchParams(d) })
@@ -135,22 +123,22 @@
         .then(function (r) {
           if (r.ok) {
             form.reset(); marquer([]); info.textContent = '';
-            dire('تم إرسال طلبك. سنتصل بك على الرقم \u2066' + d.telephone + '\u2069 لتأكيد موعدك يوم \u2066' + jour + '\u2069 على الساعة \u2066' + d.heure.replace('h', ':') + '\u2069.', 'succes');
+            dire('Demande envoyée. Nous vous appelons au ' + d.telephone + ' pour confirmer votre rendez-vous du ' + jour + ' à ' + d.heure + '.', 'succes');
           } else if (r.raison === 'pris') {
             chargerDispos();
-            dire('تم حجز هذه الساعة للتوّ. اختر ساعة أخرى.', 'erreur');
+            dire("Cette heure vient d'être prise. Choisissez une autre heure.", 'erreur');
           } else if (r.raison === 'limite') {
-            dire('تم إرسال عدة طلبات بهذا الرقم أو في هذه الفترة. للحجز، اتصل بنا على \u2066+216 92 595 716\u2069.', 'erreur');
+            dire("Plusieurs demandes ont déjà été envoyées avec ce numéro ou en ce moment. Pour réserver, appelez le +216 92 595 716.", 'erreur');
           } else if (r.raison === 'date') {
-            dire('اختر يومًا خلال الستين يومًا القادمة.', 'erreur');
+            dire("Choisissez un jour dans les 60 prochains jours.", 'erreur');
           } else {
-            dire('لم يتم قبول الطلب. تحقّق من اليوم والساعة، أو اتصل بنا على \u2066+216 92 595 716\u2069.', 'erreur');
+            dire("La demande n'a pas été acceptée. Vérifiez le jour et l'heure, ou appelez le +216 92 595 716.", 'erreur');
           }
         })
         .catch(function () {
-          dire('لم يُرسل الطلب. تحقّق من اتصالك بالإنترنت وأعد المحاولة، أو اتصل بنا على \u2066+216 92 595 716\u2069.', 'erreur');
+          dire("La demande n'est pas partie. Vérifiez votre connexion et réessayez, ou appelez le +216 92 595 716.", 'erreur');
         })
-        .then(function () { bouton.disabled = false; bouton.textContent = 'أرسل طلبي'; });
+        .then(function () { bouton.disabled = false; bouton.textContent = 'Envoyer ma demande'; });
     });
   })();
 
