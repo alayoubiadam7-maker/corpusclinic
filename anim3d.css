@@ -121,3 +121,8 @@
 
 /* rien ne dépasse sur le côté pendant les animations (utile surtout en arabe, de droite à gauche) */
 html, body { overflow-x: clip; }
+
+/* Titre de l'accueil en cursive Dancing Script */
+.ouverture h1.titre-corpus:not(.titre-ar) { font-family: "Dancing Script", cursive; font-weight: 500; letter-spacing: 0; line-height: 1.12; font-size: clamp(2.4rem, 5vw, 5rem); max-width: 19ch; }
+.ouverture h1.titre-corpus:not(.titre-ar) b { font-weight: 600; }
+.ouverture h1.titre-corpus .titre-nom { font-family: "Dancing Script", cursive; font-weight: 500; letter-spacing: 0; }
