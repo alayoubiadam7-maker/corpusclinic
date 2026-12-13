@@ -221,3 +221,26 @@
     [nette, fond].forEach(function (v) { if (vu) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
   }).observe(nette);
 })();
+
+
+// 12. Le texte d'introduction apparaît mot à mot quand on arrive dessus
+(function () {
+  var bloc = document.querySelector('.intro-clinique'), p = bloc && bloc.querySelector('.intro-grand');
+  if (!p || !('IntersectionObserver' in window)) return;
+  var n = 0;
+  (function couper(el) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (nd) {
+      if (nd.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        nd.nodeValue.split(/(\s+)/).forEach(function (m) {
+          if (!m) return;
+          if (/^\s+$/.test(m)) { frag.appendChild(document.createTextNode(m)); return; }
+          var s = document.createElement('span'); s.className = 'mot'; s.style.setProperty('--n', n++); s.textContent = m; frag.appendChild(s);
+        });
+        nd.parentNode.replaceChild(frag, nd);
+      } else if (nd.nodeType === 1) couper(nd);
+    });
+  })(p);
+  var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { bloc.classList.add('vu'); o.disconnect(); } }, { threshold: 0.3 });
+  o.observe(bloc);
+})();
