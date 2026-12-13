@@ -249,3 +249,20 @@
   .rdv { background: radial-gradient(120% 140% at 0% 0%, #6b4426 0%, #4a2f1c 55%, #3a2517 100%); }
   .rdv-texte h2 { color: var(--beige); }
   .rdv-texte a { color: var(--clair); }
+
+  /* Découvrir les soins : deux cartes égales, la photo en plein cadre et le texte posé dessus */
+  .selection .cartes-soins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .selection .cartes-soins .carte-soin { position: relative; display: block; min-width: 0; border-radius: 22px; }
+  .selection .cartes-soins .carte-soin img, .selection .cartes-soins .cadre3d { width: 100%; height: clamp(440px, 46vw, 620px); aspect-ratio: auto; object-fit: cover; border-radius: 22px; display: block; }
+  .selection .cartes-soins .carte-soin:nth-child(2) img { object-position: 78% 50%; }
+  .carte-infos { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: clamp(24px, 3vw, 40px); display: grid; gap: 12px; justify-items: start;
+    color: var(--blanc); border-radius: 0 0 22px 22px;
+    background: linear-gradient(to top, rgba(31, 23, 18, .92) 0%, rgba(31, 23, 18, .72) 45%, rgba(31, 23, 18, 0) 100%); padding-top: clamp(90px, 10vw, 140px); }
+  .carte-infos .carte-tag { font-size: 13px; letter-spacing: .02em; color: var(--clair); font-weight: 600; }
+  .carte-infos h3 { font-family: "Times New Roman", Times, serif; font-weight: 500; font-size: clamp(2.6rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.03em; color: var(--blanc); }
+  .selection .carte-infos p:not(.carte-tag) { color: rgba(255, 255, 255, .86); font-size: 16px; max-width: 40ch; }
+  .carte-reperes { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .carte-reperes li { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(245, 236, 226, .16); border: 1px solid rgba(245, 236, 226, .35); backdrop-filter: blur(6px); }
+  .carte-lien { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--beige); color: var(--encre); font-weight: 600; text-decoration: none; transition: gap .3s, background .3s; }
+  .carte-lien:hover { gap: 14px; background: var(--blanc); }
+  @media (max-width: 760px) { .selection .cartes-soins { grid-template-columns: 1fr; } .selection .cartes-soins .carte-soin img, .selection .cartes-soins .cadre3d { height: 500px; } }
