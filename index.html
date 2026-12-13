@@ -15,11 +15,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="anim3d.css">
 </head>
 <body>
 
 <header class="ouverture" id="haut">
-  <img src="accueil.jpg" alt="L'accueil de Corpus Clinic, avec son comptoir en pierre">
+  <video class="fond-video" autoplay muted loop playsinline preload="metadata" poster="corpus-video-poster.jpg" aria-label="Visite de Corpus Clinic : l'accueil et le studio de Pilates">
+    <source src="corpus-video.mp4" type="video/mp4">
+  </video>
   <div class="voile" aria-hidden="true"></div>
   <nav class="nav" aria-label="Navigation principale">
     <a class="marque" href="#haut"><img class="logo" src="logo-clair.png" alt="" width="44" height="44"><b>CORPUS</b><span>CLINIC</span></a>
@@ -33,10 +36,10 @@
     <a class="tel" href="arabe.html" hreflang="ar" lang="ar" dir="rtl">العربية</a>
   </nav>
   <div class="ouverture-bas">
-    <h1>Soins du corps, nutrition et Pilates à Sousse</h1>
+    <h1 class="titre-corpus"><span class="titre-nom">Corpus Clinic :</span> <b>C</b>oncept <b>O</b>riginal de <b>R</b>emodelage du corps <b>P</b>ersonnalisé <b>U</b>ltra <b>S</b>ain</h1>
     <div class="ouverture-ligne">
       <div class="ouverture-texte">
-        <p>Vous hésitez entre un soin, un cours ou un suivi en nutrition ? Parlez-nous de votre objectif. Nous vous aiderons à choisir par où commencer.</p>
+        <p>Sport, remodelage, nutrition : votre équilibre sur mesure</p>
         <div class="boutons">
           <a class="pilule blanche" href="#rendez-vous">Prendre rendez-vous</a>
           <a class="pilule contour-blanc" href="#decouvrir">Voir les soins</a>
@@ -342,5 +345,6 @@
   </div>
 </div>
 <script src="script.js"></script>
+<script src="anim3d.js"></script>
 </body>
 </html>

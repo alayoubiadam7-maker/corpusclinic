@@ -44,6 +44,9 @@
   .nav .tel { font-weight: 600; font-size: 15px; }
   .ouverture-bas { position: relative; padding: 0 clamp(20px, 3vw, 40px) 44px; display: flex; flex-direction: column; gap: 36px; }
   .ouverture h1 { font-family: "Times New Roman", Times, serif; font-size: clamp(2.7rem, 6.6vw, 6.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -.045em; max-width: 17ch; text-wrap: balance; }
+  .ouverture h1.titre-corpus { font-size: clamp(2.1rem, 4.4vw, 4.4rem); max-width: 20ch; }
+  .titre-corpus .titre-nom { display: block; font-size: .5em; letter-spacing: -.02em; margin-bottom: .35em; }
+  .titre-corpus b { font-weight: inherit; color: #e8ad72; }
   .ouverture-ligne { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; }
   .ouverture-texte { display: flex; flex-direction: column; gap: 22px; max-width: 480px; }
   .ouverture-texte p { font-size: 19px; font-weight: 500; }
