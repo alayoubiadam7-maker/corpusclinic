@@ -322,3 +322,30 @@
   @media (max-width: 480px) { .cure-reperes { grid-template-columns: 1fr; } .cure-reperes li { grid-template-columns: 26px auto 1fr; align-items: center; gap: 10px; } .cure-reperes span { margin: 0; } .cure-reperes strong { justify-self: end; text-align: right; } }
   .cure .appareil { display: flex; flex-direction: column; }
   .cure .appareil .cure-reperes { margin-top: auto; padding-top: 8px; }
+
+  /* Pilates et Coaching privé, version plus visuelle */
+  .studio { overflow: hidden; }
+  .studio-photo { position: relative; margin: 0; }
+  .studio-photo img { width: 100%; height: auto; max-height: 660px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block; }
+  .studio-inverse > .studio-photo { order: 2; }
+  .studio-badge { position: absolute; left: 18px; bottom: 18px; padding: 10px 16px; border-radius: 999px; background: rgba(245, 236, 226, .92); backdrop-filter: blur(8px); color: var(--encre); font-weight: 600; font-size: 14px; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .4); }
+  .studio-texte h2 { font-family: "Times New Roman", Times, serif; font-size: clamp(2.8rem, 5.4vw, 5rem); letter-spacing: -.03em; line-height: 1; }
+  .studio-texte { gap: 18px; max-width: 600px; }
+  .bienfaits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .bienfaits li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--beige); border: 1px solid var(--trait); font-size: 14px; font-weight: 500; }
+  .bienfaits li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--caramel); }
+  .offres { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+  .offres-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offre { position: relative; display: grid; gap: 4px; align-content: start; padding: 18px 16px 16px; border-radius: 16px; background: var(--beige); border: 1px solid transparent; }
+  .offre-nom { font-size: 13px; font-weight: 600; color: var(--doux); }
+  .offre strong { font-family: "Times New Roman", Times, serif; font-weight: 500; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.05; color: var(--encre); letter-spacing: -.02em; white-space: nowrap; }
+  .offre strong small { font-family: "Montserrat", system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+  .offre-detail { font-size: 12.5px; color: var(--doux); }
+  .offre-top { background: var(--encre); }
+  .offre-top .offre-nom, .offre-top .offre-detail { color: rgba(255, 222, 195, .8); }
+  .offre-top strong { color: var(--beige); }
+  .offre-badge { position: absolute; top: -10px; right: 12px; padding: 4px 10px; border-radius: 999px; background: #e8ad72; color: var(--encre); font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .pilule.pleine { background: var(--encre); color: var(--beige); border: 1px solid var(--encre); display: inline-flex; gap: 10px; transition: gap .3s, background .3s; }
+  .pilule.pleine:hover { gap: 16px; background: var(--caramel); border-color: var(--caramel); }
+  @media (max-width: 760px) { .studio-inverse > .studio-photo { order: 0; } }
+  @media (max-width: 480px) { .offres { grid-template-columns: 1fr; } .offre { grid-template-columns: 1fr auto; align-items: baseline; } .offre strong { grid-column: 2; grid-row: 1 / 3; } }
