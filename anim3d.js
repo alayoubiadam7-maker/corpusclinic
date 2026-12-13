@@ -191,16 +191,33 @@
   }).observe(v);
 })();
 
-// 10. Grands écrans : la vidéo passe en 4K (les téléphones gardent la version légère en 1080p)
+// 10. Ordinateur : la vidéo entière et nette au centre (4K), une copie floutée remplit le fond.
+//     Ainsi l'image principale n'est jamais étirée. Le téléphone garde la vidéo en plein écran.
 (function () {
-  var v = document.querySelector('.fond-video');
-  if (!v) return;
+  var fond = document.querySelector('.fond-video');
+  if (!fond || window.innerWidth < 861) return;
+  var s = fond.querySelector('source');
+  if (!s || /^data:/.test(s.getAttribute('src'))) return; // l'aperçu en un seul fichier reste simple
   var c = navigator.connection || {};
-  var grand = window.innerWidth >= 861; // tout écran d'ordinateur ou de tablette prend la 4K
-  if (!grand || c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
-  var s = v.querySelector('source');
-  if (!s || /4k|^data:/.test(s.getAttribute('src'))) return; // l'aperçu en un seul fichier garde sa vidéo intégrée
-  s.setAttribute('src', 'corpus-video-4k.mp4');
-  v.load();
-  var p = v.play(); if (p && p.catch) p.catch(function () {});
+  var lente = c.saveData || /2g|3g/.test(c.effectiveType || '');
+  fond.classList.add('fond-flou');
+  fond.removeAttribute('aria-label'); fond.setAttribute('aria-hidden', 'true');
+  var nette = document.createElement('video');
+  nette.className = 'video-nette';
+  nette.muted = true; nette.loop = true; nette.playsInline = true; nette.autoplay = true;
+  nette.setAttribute('muted', ''); nette.setAttribute('playsinline', '');
+  nette.setAttribute('aria-label', "Visite de Corpus Clinic : l'accueil et le studio de Pilates");
+  nette.poster = fond.getAttribute('poster') || '';
+  nette.src = lente ? s.getAttribute('src') : 'corpus-video-4k.mp4';
+  fond.parentNode.insertBefore(nette, fond.nextSibling);
+  // les deux vidéos restent à la même seconde
+  function caler() { if (Math.abs(fond.currentTime - nette.currentTime) > 0.25) fond.currentTime = nette.currentTime; }
+  nette.addEventListener('playing', caler); nette.addEventListener('seeked', caler);
+  setInterval(function () { if (!nette.paused) caler(); }, 3000);
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calme) { nette.removeAttribute('autoplay'); nette.autoplay = false; return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    var vu = es[0].isIntersecting;
+    [nette, fond].forEach(function (v) { if (vu) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }).observe(nette);
 })();
