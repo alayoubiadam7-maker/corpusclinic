@@ -6,40 +6,43 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Corpus Clinic سوسة | نحت الجسم، التنحيف، التغذية، البيلاتس</title>
-<meta name="description" content="Corpus Clinic في سوسة: نحت الجسم بجهازي Onda و Wonder، التنحيف، المساج، التغذية، والبيلاتس الجماعي والخاص. ساحة المغرب العربي، من الاثنين إلى السبت من الساعة 8:00 إلى 20:00.">
+<meta name="description" content="Corpus Clinic في سوسة: نحت الجسم بجهازي Onda و Wonder، التنحيف، المساج، التغذية، والبيلاتس الجماعي والتدريب الخاص. ساحة المغرب العربي، من الاثنين إلى السبت من الساعة 8:00 إلى 20:00.">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#2A211B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="arabe.css">
+<link rel="stylesheet" href="anim3d.css">
 </head>
 <body>
 
 <header class="ouverture" id="haut">
-  <img src="accueil.jpg" alt="استقبال Corpus Clinic، مع مكتب الاستقبال الحجري">
+  <video class="fond-video" autoplay muted loop playsinline preload="metadata" poster="corpus-video-poster.jpg" aria-label="جولة في Corpus Clinic: الاستقبال واستوديو البيلاتس">
+    <source src="corpus-video.mp4" type="video/mp4">
+  </video>
   <div class="voile" aria-hidden="true"></div>
   <nav class="nav" aria-label="القائمة الرئيسية">
     <a class="marque" href="#haut"><img class="logo" src="logo-clair.png" alt="" width="44" height="44"><b>CORPUS</b><span>CLINIC</span></a>
     <div class="liens">
       <a class="nav-detail" href="#soins">العلاجات</a>
-      <a class="nav-detail" href="#technologies">Onda و Wonder</a>
+      <a class="nav-detail" href="#technologies">البرنامج العلاجي</a>
+      <a href="#pilates">البيلاتس</a>
+      <a href="#coaching">التدريب الخاص</a>
       <a href="#tarifs">الأسعار</a>
-      <a href="#rendez-vous">حجز موعد</a>
       <a href="#venir">الوصول</a>
     </div>
     <a class="tel" href="index.html" hreflang="fr" lang="fr" dir="ltr">Français</a>
   </nav>
   <div class="ouverture-bas">
-    <h1>العناية بالجسم والتغذية والبيلاتس في سوسة</h1>
+    <h1 class="titre-corpus titre-ar"><span class="titre-nom" dir="ltr">Corpus Clinic</span> مفهوم أصيل <b>لنحت الجسم</b>، مخصّص لك وصحّي بالكامل</h1>
     <div class="ouverture-ligne">
       <div class="ouverture-texte">
-        <p>تتردّد بين علاج أو حصة رياضية أو متابعة غذائية؟ أخبرنا بهدفك، وسنساعدك على اختيار نقطة البداية.</p>
+        <p>رياضة، نحت الجسم، تغذية: توازنك على مقاسك</p>
         <div class="boutons">
           <a class="pilule blanche" href="#rendez-vous">احجز موعدك</a>
-          <a class="pilule contour-blanc" href="#decouvrir">اكتشف العلاجات</a>
         </div>
       </div>
       <div class="carte-horaires">
@@ -52,41 +55,50 @@
 </header>
 
 <main>
-
 <section class="large selection" id="decouvrir" aria-labelledby="selection-titre">
-    <h2 id="selection-titre">اكتشف العلاجات</h2>
-    <div class="tuiles">
-    <article>
-      <img src="onda.jpg" alt="علاج Onda على البطن">
-      <h3>Onda</h3>
-      <p>للدهون والسيلوليت وترهّل الجلد. حوالي 15 دقيقة لكل منطقة.</p>
-      <a class="lien" href="#onda">اكتشف Onda</a>
+    <div class="intro-clinique">
+      <img class="intro-marque" src="logo-fonce.png" alt="" width="56" height="56">
+      <p class="intro-grand">تجمع <span class="nw" dir="ltr">Corpus Clinic</span> بين <em>الحركة</em> <span class="nw">و<em>نحت الجسم</em></span> <span class="nw">و<em>التغذية</em></span> في خدمة راحتك.</p>
+      <p class="intro-suite">مرافقة على مقاسك، بلا ضغط، لنتائج تشبهك.</p>
+    </div>
+    <h2 id="selection-titre">تقنيتان، هدف واحد: <em>أنت</em></h2>
+    <div class="tuiles cartes-soins">
+    <article class="carte-soin">
+      <img src="onda.jpg" alt="علاج Onda على البطن" width="800" height="800">
+      <div class="carte-infos">
+        <p class="carte-tag">الدهون · السيلوليت · ترهّل الجلد</p>
+        <h3>Onda</h3>
+        <p>موجات تسخّن الدهون تحت الجلد، بلا حقن ولا تخدير.</p>
+        <ul class="carte-reperes"><li>15 دقيقة لكل منطقة</li><li>4 حصص</li></ul>
+        <a class="carte-lien" href="#onda">اكتشف Onda <span aria-hidden="true">←</span></a>
+      </div>
     </article>
-    <article class="grande">
-      <img src="wonder.jpg" alt="حصة Wonder، مستلقية على طاولة العلاج">
-      <h3>Wonder</h3>
-      <p>حصة مدتها 25 دقيقة مخصّصة لتقوية العضلات.</p>
-      <a class="lien" href="#wonder">اكتشف Wonder</a>
-    </article>
-    <article>
-      <img src="pilates.jpg" alt="تمرين بيلاتس على جهاز الريفورمر">
-      <h3>البيلاتس</h3>
-      <p>على البساط أو على جهاز الريفورمر، ضمن مجموعة أو بمفردك مع مدرّب.</p>
-      <a class="lien" href="#prix-pilates">أسعار البيلاتس</a>
+    <article class="carte-soin">
+      <img src="wonder.jpg" alt="حصة Wonder، مستلقية على طاولة العلاج" width="1200" height="525">
+      <div class="carte-infos">
+        <p class="carte-tag">عضلات أكثر تماسكًا</p>
+        <h3>Wonder</h3>
+        <p>تنقبض عضلاتك آلاف المرات وأنت مستلقٍ.</p>
+        <ul class="carte-reperes"><li>25 دقيقة</li><li>مرة إلى مرتين في الأسبوع</li></ul>
+        <a class="carte-lien" href="#wonder">اكتشف Wonder <span aria-hidden="true">←</span></a>
+      </div>
     </article>
   </div>
   </section>
 
-  <section class="bloc soins" id="soins">
-    <h2 class="maj h2">جميع العلاجات</h2>
-    <ul>
-      <li><strong>نحت الجسم</strong><span>علاجات لتغيير شكل منطقة محددة: البطن، الخصر، الوركين، الفخذين أو الذراعين.</span></li>
-      <li><strong>التنحيف</strong><span>برنامج لإنقاص الوزن، مكيّف حسب جسمك ووقتك، مع متابعة في كل حصة.</span></li>
-      <li><strong>المساج</strong><span>الاسترخائي، الرياضي، التصريف اللمفاوي أو الأحجار الساخنة.</span></li>
-      <li><strong>التغذية</strong><span class="une-ligne">نصائح لتغذية أفضل بمتابعة طبيبة. <a href="#medecin">تعرّف على الطبيبة</a></span></li>
-      <li><strong>البيلاتس</strong><span>حصص لتقوية الجسم، وتحسين وضعية القامة، واكتساب المرونة.</span></li>
-      <li><strong>البيلاتس بحصة خاصة</strong><span>حصة بيلاتس بمفردك مع مدرّبك، بتمارين مختارة حسب مستواك وهدفك.</span></li>
-    </ul>
+  <section class="bloc soins" id="soins" aria-labelledby="soins-titre">
+    <div class="soins-tete">
+      <h2 class="maj h2" id="soins-titre">جميع العلاجات</h2>
+      <p>ست طرق للعناية بجسمك، يمكن الجمع بينها حسب هدفك.</p>
+    </div>
+    <ol class="soins-liste">
+      <li><a href="#technologies"><span class="soin-num">01</span><strong>نحت الجسم</strong><span class="soin-desc">علاجات لتغيير شكل منطقة محددة: البطن، الخصر، الوركين، الفخذين أو الذراعين.</span><span class="soin-fleche" aria-hidden="true">←</span></a></li>
+      <li><a href="#technologies"><span class="soin-num">02</span><strong>التنحيف</strong><span class="soin-desc">برنامج لإنقاص الوزن، مكيّف حسب جسمك ووقتك، مع متابعة في كل حصة.</span><span class="soin-fleche" aria-hidden="true">←</span></a></li>
+      <li><a href="#tarifs"><span class="soin-num">03</span><strong>المساج</strong><span class="soin-desc">الاسترخائي، الرياضي، التصريف اللمفاوي أو الأحجار الساخنة.</span><span class="soin-fleche" aria-hidden="true">←</span></a></li>
+      <li><a href="#medecin"><span class="soin-num">04</span><strong>التغذية</strong><span class="soin-desc">نصائح لتغذية أفضل بمتابعة طبيبة، الدكتورة سامية معارف.</span><span class="soin-fleche" aria-hidden="true">←</span></a></li>
+      <li><a href="#pilates"><span class="soin-num">05</span><strong>البيلاتس</strong><span class="soin-desc">حصص لتقوية الجسم، وتحسين وضعية القامة، واكتساب المرونة.</span><span class="soin-fleche" aria-hidden="true">←</span></a></li>
+      <li><a href="#coaching"><span class="soin-num">06</span><strong>التدريب الخاص</strong><span class="soin-desc">حصة بمفردك مع مدرّبك، بتمارين مختارة حسب مستواك وهدفك.</span><span class="soin-fleche" aria-hidden="true">←</span></a></li>
+    </ol>
   </section>
 
   <section class="bloc medecin" id="medecin" aria-labelledby="medecin-nom">
@@ -101,82 +113,120 @@
     </div>
   </section>
 
-  <section class="bloc technos large" id="technologies">
-    <h2 class="maj h2">Onda و Wonder: جهازان لحاجتين مختلفتين</h2>
-    <p>يعمل Onda على الدهون والسيلوليت، ويعمل Wonder على العضلات. ويمكن الجمع بينهما في البرنامج نفسه.</p>
+  <section class="bloc technos large cure" id="technologies" aria-labelledby="cure-titre">
+    <div class="cure-tete">
+      <p class="cure-sur">البرنامج العلاجي</p>
+      <h2 id="cure-titre">Onda و Wonder: جهازان لحاجتين مختلفتين</h2>
+      <p>يعمل Onda على الدهون والسيلوليت، ويعمل Wonder على العضلات. ويمكن الجمع بينهما في البرنامج نفسه.</p>
+    </div>
     <div class="appareils">
       <article class="appareil" id="onda">
-        <h3>Onda</h3>
-        <p class="sous">الدهون والسيلوليت وترهّل الجلد</p>
+        <div class="appareil-haut"><span class="appareil-num">01</span><h3>Onda</h3><p class="sous">الدهون والسيلوليت وترهّل الجلد</p></div>
         <p>يسخّن Onda الدهون تحت الجلد بواسطة موجات، بينما يبقى سطح الجلد باردًا. لا حقن ولا تخدير: تشعر فقط بالحرارة.</p>
-        <p>المناطق الأكثر طلبًا: البطن، جانبا الخصر، أعلى الفخذين، الفخذان، الأرداف، الذراعان.</p>
-        <ul class="reperes">
-          <li><span>المدة</span><span>حوالي 15 دقيقة لكل منطقة</span></li>
-          <li><span>عادةً</span><span>4 حصص، بفارق بضعة أسابيع</span></li>
-          <li><span>بعد العلاج</span><span>تستأنف يومك بشكل عادي</span></li>
+        <p class="zones-titre">المناطق الأكثر طلبًا</p>
+        <ul class="zones"><li>البطن</li><li>جانبا الخصر</li><li>أعلى الفخذين</li><li>الفخذان</li><li>الأرداف</li><li>الذراعان</li></ul>
+        <ul class="cure-reperes">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>المدة</span><strong>≈ 15 دقيقة لكل منطقة</strong></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>عادةً</span><strong>4 حصص متباعدة</strong></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>بعد العلاج</span><strong>يوم عادي</strong></li>
         </ul>
       </article>
       <article class="appareil" id="wonder">
-        <h3>Wonder</h3>
-        <p class="sous">عضلات أكثر تماسكًا</p>
-        <p>يشغّل Wonder عضلاتك بدلًا منك: تنقبض آلاف المرات وأنت مستلقٍ. يعمل البطن والأرداف والفخذان والذراعان في الحصة نفسها.</p>
-        <p>يفيدك إذا كنت تريد جسمًا أكثر تماسكًا، أو تقوية عضلاتك أثناء إنقاص الوزن.</p>
-        <ul class="reperes">
-          <li><span>المدة</span><span>25 دقيقة</span></li>
-          <li><span>عادةً</span><span>حصة إلى حصتين في الأسبوع</span></li>
-          <li><span>بعد العلاج</span><span>تستأنف يومك بشكل عادي</span></li>
+        <div class="appareil-haut"><span class="appareil-num">02</span><h3>Wonder</h3><p class="sous">عضلات أكثر تماسكًا</p></div>
+        <p>يشغّل Wonder عضلاتك بدلًا منك: تنقبض آلاف المرات وأنت مستلقٍ. يفيدك إذا كنت تريد جسمًا أكثر تماسكًا، أو تقوية عضلاتك أثناء إنقاص الوزن.</p>
+        <p class="zones-titre">تعمل في الحصة نفسها</p>
+        <ul class="zones"><li>البطن</li><li>الأرداف</li><li>الفخذان</li><li>الذراعان</li></ul>
+        <ul class="cure-reperes">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>المدة</span><strong>25 دقيقة</strong></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>عادةً</span><strong>حصة أو حصتان أسبوعيًا</strong></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>بعد العلاج</span><strong>يوم عادي</strong></li>
         </ul>
       </article>
     </div>
-    <p class="precaution">هذه العلاجات لا تناسب الجميع، مثلًا في حالة الحمل أو عند حمل جهاز تنظيم ضربات القلب أو زرعة معدنية. نقيّم حالتك معك قبل الحصة الأولى.</p>
+    <p class="precaution"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>هذه العلاجات لا تناسب الجميع، مثلًا في حالة الحمل أو عند حمل جهاز تنظيم ضربات القلب أو زرعة معدنية. نقيّم حالتك معك قبل الحصة الأولى.</span></p>
   </section>
 
-  <section class="bloc technos large" id="tarifs" style="padding-top:0">
-    <h2 class="maj h2">الأسعار</h2>
-    <p>مع الباقات، يصبح سعر الحصة أقل.</p>
+  <section class="bloc studio" id="pilates" aria-labelledby="pilates-titre">
+    <figure class="studio-photo">
+      <img src="pilates.jpg" alt="تمرين بيلاتس على جهاز الريفورمر في استوديو Corpus Clinic" width="900" height="1169" loading="lazy">
+      <figcaption class="studio-badge" aria-hidden="true">بساط · ريفورمر</figcaption>
+    </figure>
+    <div class="studio-texte">
+      <p class="studio-sur">ضمن مجموعة صغيرة</p>
+      <h2 id="pilates-titre">البيلاتس</h2>
+      <p>حصص على البساط أو على جهاز الريفورمر لتقوية الجسم في العمق، وتحسين وضعية القامة، واكتساب المرونة. تتكيّف كل حصة مع مستوى المجموعة.</p>
+      <ul class="bienfaits"><li>العضلات العميقة</li><li>وضعية القامة</li><li>المرونة</li></ul>
+      <div class="offres">
+        <div class="offre"><span class="offre-nom">الحصة الواحدة</span><strong><bdi>40–55</bdi><small> د.ت</small></strong><span class="offre-detail">حسب الحصة</span></div>
+        <div class="offre"><span class="offre-nom">باقة 8 حصص</span><strong>290<small> د.ت</small></strong><span class="offre-detail">≈ 36 د.ت للحصة</span></div>
+        <div class="offre offre-top"><span class="offre-badge">الأكثر توفيرًا</span><span class="offre-nom">باقة 12 حصة</span><strong>390<small> د.ت</small></strong><span class="offre-detail">≈ 33 د.ت للحصة</span></div>
+      </div>
+      <a class="pilule pleine" href="#rendez-vous">احجز حصة بيلاتس <span aria-hidden="true">←</span></a>
+    </div>
+  </section>
+
+  <section class="bloc studio studio-inverse" id="coaching" aria-labelledby="coaching-titre">
+    <figure class="studio-photo">
+      <img src="coaching-prive.jpg" alt="مدرّبة ترافق زبونة خلال حصة خاصة في الاستوديو" width="1080" height="1350" loading="lazy">
+      <figcaption class="studio-badge" aria-hidden="true">مدرّب واحد · شخص واحد</figcaption>
+    </figure>
+    <div class="studio-texte">
+      <p class="studio-sur">بمفردك مع مدرّبك</p>
+      <h2 id="coaching-titre">التدريب الخاص</h2>
+      <p>حصة لك وحدك: يختار مدرّبك التمارين حسب جسمك ومستواك وهدفك، ويصحّح لك كل حركة.</p>
+      <ul class="bienfaits"><li>برنامج شخصي</li><li>تصحيح مباشر</li><li>على إيقاعك</li></ul>
+      <div class="offres offres-2">
+        <div class="offre"><span class="offre-nom">حصة خاصة</span><strong><bdi>65–90</bdi><small> د.ت</small></strong><span class="offre-detail">حسب الحصة</span></div>
+        <div class="offre offre-top"><span class="offre-nom">باقة 10 حصص</span><strong><bdi>700–800</bdi><small> د.ت</small></strong><span class="offre-detail">≈ من 70 إلى 80 د.ت للحصة</span></div>
+      </div>
+      <a class="pilule pleine" href="#rendez-vous">احجز تدريبًا خاصًا <span aria-hidden="true">←</span></a>
+    </div>
+  </section>
+
+  <section class="bloc technos large tarifs" id="tarifs">
+    <div class="tarifs-tete">
+      <p class="cure-sur">الأسعار</p>
+      <h2>أسعار واضحة، وأقل مع الباقات</h2>
+      <p>مع الباقات، يصبح سعر الحصة أقل.</p>
+    </div>
     <div class="tarifs-grille">
-      <div class="prix" id="prix-pilates">
-        <h3>البيلاتس الجماعي</h3>
-        <p class="detail">على البساط أو على جهاز الريفورمر</p>
+      <div class="prix ">
+        <div class="prix-tete"><span class="prix-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></span><div><p class="prix-cat">نحت الجسم</p><h3>Onda</h3><p class="detail">السعر حسب المنطقة المعالَجة</p></div></div>
         <dl>
-          <div><dt>الحصة الواحدة<small>حسب الحصة</small></dt><dd>من 40 إلى 55 د.ت</dd></div>
-          <div><dt>باقة 8 حصص<small>حوالي 36 د.ت للحصة</small></dt><dd>290 د.ت</dd></div>
-          <div><dt>باقة 12 حصة<small>حوالي 33 د.ت للحصة</small></dt><dd>390 د.ت</dd></div>
+          <div><dt>حصة، منطقة واحدة</dt><dd><bdi>ابتداءً من 250 د.ت</bdi></dd></div>
+          <div class="prix-top"><dt>باقة 4 حصص، منطقة واحدة<small>220 د.ت للحصة</small></dt><dd><span class="prix-badge">أفضل سعر</span><bdi>880 د.ت</bdi></dd></div>
+          <div><dt>منطقة إضافية<small>في الحصة نفسها</small></dt><dd><bdi>تخفيض 30%</bdi></dd></div>
         </dl>
       </div>
-      <div class="prix">
-        <h3>البيلاتس بحصة خاصة</h3>
-        <p class="detail">على البساط أو على جهاز الريفورمر، بمفردك مع مدرّب بيلاتس</p>
+      <div class="prix ">
+        <div class="prix-tete"><span class="prix-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg></span><div><p class="prix-cat">نحت الجسم</p><h3>Wonder</h3><p class="detail">حصة مدتها 25 دقيقة</p></div></div>
         <dl>
-          <div><dt>الحصة الواحدة</dt><dd>من 65 إلى 90 د.ت</dd></div>
-          <div><dt>باقة 10 حصص<small>من 70 إلى 80 د.ت للحصة</small></dt><dd>من 700 إلى 800 د.ت</dd></div>
+          <div><dt>الحصة الواحدة</dt><dd><bdi>120 د.ت</bdi></dd></div>
+          <div class="prix-top"><dt>برنامج 8 حصص<small>105 د.ت للحصة</small></dt><dd><span class="prix-badge">أفضل سعر</span><bdi>840 د.ت</bdi></dd></div>
         </dl>
       </div>
-      <div class="prix">
-        <h3>Onda</h3>
-        <p class="detail">السعر حسب المنطقة المعالَجة</p>
+      <div class="prix " id="prix-pilates">
+        <div class="prix-tete"><span class="prix-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M5 10l7-2 7 2M12 8v6l-3 6M12 14l3 6"/></svg></span><div><p class="prix-cat">الحركة</p><h3>البيلاتس الجماعي</h3><p class="detail">على البساط أو على جهاز الريفورمر</p></div></div>
         <dl>
-          <div><dt>حصة، منطقة واحدة</dt><dd>ابتداءً من 250 د.ت</dd></div>
-          <div><dt>باقة 4 حصص، منطقة واحدة<small>220 د.ت للحصة</small></dt><dd>880 د.ت</dd></div>
-          <div><dt>منطقة إضافية<small>في الحصة نفسها</small></dt><dd>تخفيض 30%</dd></div>
+          <div><dt>الحصة الواحدة<small>حسب الحصة</small></dt><dd><bdi>من 40 إلى 55 د.ت</bdi></dd></div>
+          <div><dt>باقة 8 حصص<small>حوالي 36 د.ت للحصة</small></dt><dd><bdi>290 د.ت</bdi></dd></div>
+          <div class="prix-top"><dt>باقة 12 حصة<small>حوالي 33 د.ت للحصة</small></dt><dd><span class="prix-badge">أفضل سعر</span><bdi>390 د.ت</bdi></dd></div>
         </dl>
       </div>
-      <div class="prix">
-        <h3>Wonder</h3>
-        <p class="detail">حصة مدتها 25 دقيقة</p>
+      <div class="prix ">
+        <div class="prix-tete"><span class="prix-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M5 10l7-2 7 2M12 8v6l-3 6M12 14l3 6"/></svg></span><div><p class="prix-cat">الحركة</p><h3>التدريب الخاص</h3><p class="detail">على البساط أو على جهاز الريفورمر، بمفردك مع مدرّبك</p></div></div>
         <dl>
-          <div><dt>الحصة الواحدة</dt><dd>120 د.ت</dd></div>
-          <div><dt>برنامج 8 حصص<small>105 د.ت للحصة</small></dt><dd>840 د.ت</dd></div>
+          <div><dt>الحصة الواحدة</dt><dd><bdi>من 65 إلى 90 د.ت</bdi></dd></div>
+          <div><dt>باقة 10 حصص<small>من 70 إلى 80 د.ت للحصة</small></dt><dd><bdi>من 700 إلى 800 د.ت</bdi></dd></div>
         </dl>
       </div>
       <div class="prix entier">
-        <h3>المساج</h3>
-        <p class="detail">حصة مدتها 60 دقيقة</p>
+        <div class="prix-tete"><span class="prix-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c3 0 4-3 8-3s5 3 8 3M4 18c3 0 4-3 8-3s5 3 8 3"/><circle cx="12" cy="6" r="2"/></svg></span><div><p class="prix-cat">الاسترخاء</p><h3>المساج</h3><p class="detail">حصة مدتها 60 دقيقة</p></div></div>
         <dl>
-          <div><dt>الاسترخائي<small>مساج لطيف بالزيت، للاسترخاء</small></dt><dd>80 د.ت</dd></div>
-          <div><dt>التصريف اللمفاوي<small>لثقل الساقين واحتباس الماء</small></dt><dd>90 د.ت</dd></div>
-          <div><dt>الرياضي<small>مساج عميق، لإراحة العضلات</small></dt><dd>100 د.ت</dd></div>
-          <div><dt>الأحجار الساخنة<small>حرارة لطيفة على الظهر والساقين</small></dt><dd>120 د.ت</dd></div>
+          <div><dt>الاسترخائي<small>مساج لطيف بالزيت، للاسترخاء</small></dt><dd><bdi>80 د.ت</bdi></dd></div>
+          <div><dt>التصريف اللمفاوي<small>لثقل الساقين واحتباس الماء</small></dt><dd><bdi>90 د.ت</bdi></dd></div>
+          <div><dt>الرياضي<small>مساج عميق، لإراحة العضلات</small></dt><dd><bdi>100 د.ت</bdi></dd></div>
+          <div><dt>الأحجار الساخنة<small>حرارة لطيفة على الظهر والساقين</small></dt><dd><bdi>120 د.ت</bdi></dd></div>
         </dl>
       </div>
     </div>
@@ -218,7 +268,7 @@
           <option value="Massage">المساج</option>
           <option value="Nutrition">التغذية</option>
           <option value="Pilates en groupe">البيلاتس الجماعي</option>
-          <option value="Pilates en séance privée">البيلاتس بحصة خاصة</option>
+          <option value="Pilates en séance privée">التدريب الخاص</option>
           <option value="Je ne sais pas encore">لم أقرر بعد</option>
         </select>
       </div>
@@ -343,5 +393,6 @@
   </div>
 </div>
 <script src="arabe.js"></script>
+<script src="anim3d.js"></script>
 </body>
 </html>

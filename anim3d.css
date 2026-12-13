@@ -118,3 +118,6 @@
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
             mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%); }
 }
+
+/* rien ne dépasse sur le côté pendant les animations (utile surtout en arabe, de droite à gauche) */
+html, body { overflow-x: clip; }
