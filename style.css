@@ -221,3 +221,17 @@
   .pied .marque .logo { width: 44px; height: 44px; }
   .conf-haut .marque .logo { width: 46px; height: 46px; }
   @media (max-width: 520px) { .marque .logo { width: 42px; height: 42px; margin-right: 8px; } }
+
+  /* Texte d'introduction, nouvelles sections Pilates et Coaching privé */
+  .intro-clinique { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.45; max-width: 46ch; color: var(--encre); margin: 8px 0 clamp(40px, 6vw, 72px); }
+  .studio { background: var(--blanc); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .studio > img { width: 100%; height: auto; max-height: 640px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block; }
+  .studio-inverse { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .studio-inverse > img { order: 2; }
+  .studio-texte { display: grid; gap: 16px; justify-items: start; max-width: 560px; }
+  .studio-sur { color: var(--caramel); font-weight: 600; }
+  .studio-texte h2 { font-size: clamp(2.1rem, 4.3vw, 4rem); line-height: 1.1; font-weight: 500; }
+  .studio-texte > p:not(.studio-sur) { color: var(--doux); }
+  .studio-texte .reperes { width: 100%; }
+  .studio-texte .pilule { margin-top: 8px; }
+  @media (max-width: 760px) { .studio, .studio-inverse { grid-template-columns: 1fr; } .studio-inverse > img { order: 0; } }
