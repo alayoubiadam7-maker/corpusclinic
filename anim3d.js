@@ -196,7 +196,7 @@
   var v = document.querySelector('.fond-video');
   if (!v) return;
   var c = navigator.connection || {};
-  var grand = Math.max(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1) >= 1600 && window.innerWidth >= 861;
+  var grand = window.innerWidth >= 861; // tout écran d'ordinateur ou de tablette prend la 4K
   if (!grand || c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
   var s = v.querySelector('source');
   if (!s || /4k|^data:/.test(s.getAttribute('src'))) return; // l'aperçu en un seul fichier garde sa vidéo intégrée
