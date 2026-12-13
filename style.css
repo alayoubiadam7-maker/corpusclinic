@@ -266,3 +266,33 @@
   .carte-lien { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; background: var(--beige); color: var(--encre); font-weight: 600; text-decoration: none; transition: gap .3s, background .3s; }
   .carte-lien:hover { gap: 14px; background: var(--blanc); }
   @media (max-width: 760px) { .selection .cartes-soins { grid-template-columns: 1fr; } .selection .cartes-soins .carte-soin img, .selection .cartes-soins .cadre3d { height: 500px; } }
+
+  /* Tous les soins : liste éditoriale, chaque ligne mène à son soin */
+  .soins { background: radial-gradient(90% 120% at 100% 0%, #3d2c20 0%, var(--encre) 60%); }
+  .soins-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 40px; margin-bottom: clamp(28px, 4vw, 48px); }
+  .soins-tete h2 { margin: 0; }
+  .soins-tete p { max-width: 34ch; color: rgba(255, 222, 195, .75); font-size: 17px; }
+  .soins-liste { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+  .soins-liste li { border-top: 1px solid rgba(255, 222, 195, .22); }
+  .soins-liste li:last-child { border-bottom: 1px solid rgba(255, 222, 195, .22); }
+  .soins-liste a { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.25fr) 52px; align-items: center; gap: 12px 32px;
+    padding: clamp(20px, 2.4vw, 30px) clamp(8px, 1.5vw, 20px); color: var(--clair); text-decoration: none; border-radius: 16px;
+    transition: background .35s ease, padding .35s ease; }
+  .soin-num { font-size: 14px; font-weight: 600; color: #c08a58; letter-spacing: .04em; }
+  .soins-liste strong { font-family: "Times New Roman", Times, serif; font-weight: 500; font-size: clamp(1.7rem, 2.9vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em; color: var(--beige); transition: color .35s, transform .45s cubic-bezier(.16, 1, .3, 1); }
+  .soin-desc { color: rgba(255, 222, 195, .72); font-size: 16px; line-height: 1.55; }
+  .soin-fleche { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 222, 195, .35); color: var(--clair); font-size: 18px;
+    transition: background .35s, color .35s, border-color .35s, transform .45s cubic-bezier(.16, 1, .3, 1); }
+  .soins-liste a:hover, .soins-liste a:focus-visible { background: rgba(245, 236, 226, .06); }
+  .soins-liste a:hover strong, .soins-liste a:focus-visible strong { color: #e8ad72; transform: translateX(8px); }
+  .soins-liste a:hover .soin-fleche, .soins-liste a:focus-visible .soin-fleche { background: #e8ad72; border-color: #e8ad72; color: var(--encre); transform: rotate(-45deg); }
+  @media (max-width: 760px) {
+    .soins-liste a { grid-template-columns: 40px minmax(0, 1fr) 40px; gap: 6px 14px; }
+    .soin-desc { grid-column: 2 / 4; grid-row: 2; font-size: 15px; }
+    .soin-fleche { width: 38px; height: 38px; }
+  }
+  .soins .soins-liste li { display: block; padding: 0; }
+  .soins .soins-liste li span { max-width: none; text-align: left; }
+  .soins .soins-liste li strong { font-size: clamp(1.7rem, 2.9vw, 2.6rem); }
+  .soins .soins-liste li .soin-fleche { justify-self: end; }
+  @media (max-width: 760px) { .soins .soins-liste a { grid-template-columns: 28px minmax(0, 1fr) 40px; padding: 18px 4px; } }
