@@ -296,3 +296,29 @@
   .soins .soins-liste li strong { font-size: clamp(1.7rem, 2.9vw, 2.6rem); }
   .soins .soins-liste li .soin-fleche { justify-self: end; }
   @media (max-width: 760px) { .soins .soins-liste a { grid-template-columns: 28px minmax(0, 1fr) 40px; padding: 18px 4px; } }
+
+  /* La cure Onda et Wonder */
+  .cure-tete { max-width: 760px; display: grid; gap: 14px; }
+  .cure-sur { color: var(--caramel); font-weight: 600; }
+  .cure .cure-tete h2 { font-family: "Times New Roman", Times, serif; text-transform: none; font-weight: 500; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.05; letter-spacing: -.025em; max-width: 18ch; }
+  .cure .cure-tete > p:last-child { color: var(--doux); font-size: 18px; max-width: 52ch; margin: 0; }
+  .cure .appareils { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 48px); }
+  .cure .appareil { position: relative; overflow: hidden; padding: clamp(28px, 3vw, 40px); gap: 16px; box-shadow: 0 30px 60px -40px rgba(42, 33, 27, .35); }
+  .cure .appareil::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--caramel), #e8ad72); }
+  .appareil-haut { display: grid; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--trait); }
+  .appareil-num { font-size: 13px; font-weight: 700; color: var(--caramel); letter-spacing: .06em; }
+  .cure .appareil h3 { font-family: "Times New Roman", Times, serif; text-transform: none; font-weight: 500; font-size: clamp(2.6rem, 4.4vw, 3.8rem); line-height: 1; letter-spacing: -.03em; }
+  .zones-titre { font-size: 13px; font-weight: 700; letter-spacing: .03em; color: var(--encre) !important; margin-top: 4px; }
+  .zones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .zones li { padding: 7px 14px; border-radius: 999px; background: var(--beige); border: 1px solid var(--trait); font-size: 14px; font-weight: 500; color: var(--encre); }
+  .cure-reperes { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .cure-reperes li { display: grid; gap: 4px; align-content: start; padding: 16px; border-radius: 16px; background: var(--beige); }
+  .cure-reperes svg, .precaution svg { width: 22px; height: 22px; fill: none; stroke: var(--caramel); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cure-reperes span { font-size: 12.5px; color: var(--doux); margin-top: 6px; }
+  .cure-reperes strong { font-size: 15px; font-weight: 600; color: var(--encre); line-height: 1.3; }
+  .cure .precaution { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 18px 22px; border-radius: 16px; background: rgba(138, 85, 34, .08); border: 1px solid rgba(138, 85, 34, .2); color: var(--doux); max-width: none; }
+  .cure .precaution svg { flex: none; margin-top: 2px; }
+  @media (max-width: 860px) { .cure .appareils { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .cure-reperes { grid-template-columns: 1fr; } .cure-reperes li { grid-template-columns: 26px auto 1fr; align-items: center; gap: 10px; } .cure-reperes span { margin: 0; } .cure-reperes strong { justify-self: end; text-align: right; } }
+  .cure .appareil { display: flex; flex-direction: column; }
+  .cure .appareil .cure-reperes { margin-top: auto; padding-top: 8px; }
