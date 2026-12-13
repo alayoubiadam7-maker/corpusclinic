@@ -126,3 +126,12 @@ html, body { overflow-x: clip; }
 .ouverture h1.titre-corpus:not(.titre-ar) { font-family: "Dancing Script", cursive; font-weight: 500; letter-spacing: 0; line-height: 1.12; font-size: clamp(2.4rem, 5vw, 5rem); max-width: 19ch; }
 .ouverture h1.titre-corpus:not(.titre-ar) b { font-weight: 600; }
 .ouverture h1.titre-corpus .titre-nom { font-family: "Dancing Script", cursive; font-weight: 500; letter-spacing: 0; }
+
+/* Ordinateur : le titre reste sur la partie floue, la vidéo nette ne passe plus dessous */
+@media (min-width: 861px) {
+  .ouverture h1.titre-corpus:not(.titre-ar) { font-size: clamp(2.2rem, 3.6vw, 3.7rem); max-width: 44vw; }
+  .ouverture > .video-nette { translate: 0 0; }
+  html[dir="rtl"] .ouverture > .video-nette { translate: -100% 0; }
+  html[dir="rtl"] .ouverture h1.titre-ar { max-width: 44vw; font-size: clamp(2rem, 3.6vw, 3.6rem); }
+  .piece3d { width: clamp(100px, 9vw, 140px); top: 120px; translate: 0 0; }
+}

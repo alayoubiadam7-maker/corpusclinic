@@ -439,7 +439,7 @@ body { font-family: Tajawal, Montserrat, "Segoe UI", system-ui, sans-serif; }
   /* La pièce du logo passe à gauche, le titre arabe étant à droite */
   html[dir="rtl"] .piece3d { right: auto; left: clamp(24px, 6vw, 96px); }
   @media (max-width: 860px) { html[dir="rtl"] .piece3d { right: auto; left: 22px; } }
-  @media (min-width: 861px) { html[dir="rtl"] .ouverture > .video-nette { translate: -50% 0; } }
+
 
   /* Texte d'introduction : moins d'espace autour */
   .intro-clinique { gap: 16px; margin: clamp(4px, 1.5vw, 20px) auto clamp(36px, 5vw, 64px); }
