@@ -135,3 +135,5 @@ html, body { overflow-x: clip; }
   html[dir="rtl"] .ouverture h1.titre-ar { max-width: 44vw; font-size: clamp(2rem, 3.6vw, 3.6rem); }
   .piece3d { width: clamp(100px, 9vw, 140px); top: 120px; translate: 0 0; }
 }
+/* Le bloc titre remonte un peu dans l'accueil */
+@media (min-width: 861px) { .ouverture-bas { padding-bottom: clamp(60px, 11vh, 120px); } }
