@@ -349,3 +349,29 @@
   .pilule.pleine:hover { gap: 16px; background: var(--caramel); border-color: var(--caramel); }
   @media (max-width: 760px) { .studio-inverse > .studio-photo { order: 0; } }
   @media (max-width: 480px) { .offres { grid-template-columns: 1fr; } .offre { grid-template-columns: 1fr auto; align-items: baseline; } .offre strong { grid-column: 2; grid-row: 1 / 3; } }
+
+  /* Tarifs, version plus visuelle */
+  .tarifs { padding-top: clamp(40px, 6vw, 72px) !important; }
+  .tarifs-tete { display: grid; gap: 12px; max-width: 760px; }
+  .tarifs-tete h2 { font-family: "Times New Roman", Times, serif; font-weight: 500; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.05; letter-spacing: -.025em; text-transform: none; max-width: 20ch; }
+  .tarifs-tete > p:last-child { color: var(--doux); font-size: 18px; margin: 0; }
+  .tarifs .prix { padding: 28px; box-shadow: 0 30px 60px -45px rgba(42, 33, 27, .35); transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s; }
+  .tarifs .prix:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -40px rgba(42, 33, 27, .45); }
+  .prix-tete { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+  .prix-ico { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--beige); }
+  .prix-ico svg { width: 24px; height: 24px; fill: none; stroke: var(--caramel); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .prix-cat { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--caramel); }
+  .tarifs .prix h3 { font-family: "Times New Roman", Times, serif; font-weight: 500; font-size: clamp(1.8rem, 2.6vw, 2.3rem); line-height: 1.05; letter-spacing: -.02em; margin-top: 2px; }
+  .tarifs .prix .detail { margin: 4px 0 0; font-size: 14px; }
+  .tarifs .prix dl > div { padding: 14px 12px; margin: 0 -12px; border-top: 1px solid var(--sable); border-radius: 0; }
+  .tarifs .prix dd { font-family: "Times New Roman", Times, serif; font-weight: 500; font-size: 24px; color: var(--encre); display: flex; align-items: center; gap: 10px; }
+  .tarifs .prix dl > div.prix-top { background: var(--encre); border-radius: 14px; border-top-color: transparent; margin-top: 6px; }
+  .tarifs .prix dl > div.prix-top + div { border-top-color: transparent; }
+  .tarifs .prix-top dt { color: var(--beige); }
+  .tarifs .prix-top dt small { color: rgba(255, 222, 195, .75); }
+  .tarifs .prix-top dd { color: #e8ad72; }
+  .prix-badge { font-family: "Montserrat", system-ui, sans-serif; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: #e8ad72; color: var(--encre); white-space: nowrap; }
+  .tarifs .prix.entier dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .tarifs .note { display: inline-block; margin-top: 18px; padding: 10px 16px; border-radius: 999px; background: rgba(138, 85, 34, .08); color: var(--doux); font-size: 14px; }
+  @media (max-width: 860px) { .tarifs .prix.entier dl { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .prix-badge { display: none; } }
