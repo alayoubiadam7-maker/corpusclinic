@@ -208,7 +208,8 @@
   nette.setAttribute('muted', ''); nette.setAttribute('playsinline', '');
   nette.setAttribute('aria-label', "Visite de Corpus Clinic : l'accueil et le studio de Pilates");
   nette.poster = fond.getAttribute('poster') || '';
-  nette.src = lente ? s.getAttribute('src') : 'corpus-video-4k.mp4';
+  // 1080p suffit (affichée au plus ~850 px de haut) ; même fichier que le fond, donc un seul téléchargement
+  nette.src = lente ? 'corpus-video-720.mp4' : 'corpus-video.mp4';
   fond.parentNode.insertBefore(nette, fond.nextSibling);
   // les deux vidéos restent à la même seconde
   function caler() { if (Math.abs(fond.currentTime - nette.currentTime) > 0.25) fond.currentTime = nette.currentTime; }

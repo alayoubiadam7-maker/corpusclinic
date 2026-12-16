@@ -1,4 +1,5 @@
   :root {
+    /* Couleurs de la marque (noms d'origine conservés) */
     --beige: #F5ECE2;
     --sable: #EADBCB;
     --trait: #D9C6B0;
@@ -8,6 +9,53 @@
     --clair: #ffdec3;
     --blanc: #FFFFFF;
     --rayon: 28px;
+
+    /* ---- Jetons partagés (finition premium) : réutilisables par les sections 3D ---- */
+    /* couleurs */
+    --or: #E8AD72;                               /* accent doré des lettres CORPUS */
+    --encre-profonde: #1F1712;                   /* voiles et ombres foncées */
+    --brun-chaud: #4A2F1C;                       /* fond chocolat (rendez-vous) */
+    --texte-sur-fonce: rgba(255, 222, 195, .78); /* texte secondaire sur fond foncé */
+    --ligne-sur-fonce: rgba(255, 222, 195, .22); /* filets sur fond foncé */
+    --ligne: rgba(42, 33, 27, .08);              /* bord fin des cartes claires */
+    --fond-champ: #FAF5EF;                       /* champs de formulaire */
+    --erreur: #A03A1E;
+    /* rayons */
+    --rayon-carte: 20px;
+    --rayon-petit: 14px;
+    --rayon-champ: 12px;
+    --rayon-pilule: 999px;
+    /* espacements */
+    --esp-xs: 8px;
+    --esp-s: 12px;
+    --esp-m: 16px;
+    --esp-l: 24px;
+    --esp-xl: 40px;
+    --esp-bloc: 16px;                            /* écart entre deux blocs arrondis */
+    --esp-section: clamp(56px, 7vw, 104px);      /* marge haute et basse d'une section */
+    --gouttiere: clamp(20px, 3vw, 40px);         /* marge intérieure latérale d'un bloc */
+    --largeur-max: 1440px;
+    /* ombres (chaudes, jamais grises) */
+    --ombre-douce: 0 1px 2px rgba(42, 33, 27, .05), 0 8px 24px -16px rgba(42, 33, 27, .25);
+    --ombre-carte: 0 1px 2px rgba(42, 33, 27, .04), 0 28px 56px -36px rgba(42, 33, 27, .38);
+    --ombre-haute: 0 2px 4px rgba(42, 33, 27, .05), 0 40px 72px -36px rgba(42, 33, 27, .5);
+    --ombre-bouton: 0 12px 24px -14px rgba(42, 33, 27, .55);
+    /* typographie */
+    --police-texte: Montserrat, "Segoe UI", system-ui, sans-serif;
+    --police-titre: "Times New Roman", Times, serif;
+    --police-script: "Dancing Script", cursive;
+    --fs-h2-grand: clamp(2.75rem, 1.6rem + 4.2vw, 5rem);
+    --fs-h2: clamp(2.2rem, 1.35rem + 3.2vw, 4rem);
+    --fs-h3: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+    --fs-intro: clamp(1.05rem, .98rem + .35vw, 1.2rem);
+    --fs-texte: 17px;
+    --fs-petit: 14px;
+    --fs-surtitre: 12.5px;
+    /* mouvement */
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --duree-rapide: .18s;
+    --duree: .35s;
+    --sens: 1;                                   /* 1 en français, -1 en arabe : sens des flèches */
   }
   * { box-sizing: border-box; }
   body {
@@ -383,3 +431,298 @@
   .intro-clinique { gap: 16px; margin: clamp(4px, 1.5vw, 20px) auto clamp(36px, 5vw, 64px); }
   .intro-suite { padding-top: 20px; }
   .selection { padding-top: clamp(24px, 3vw, 44px); }
+
+/* =====================================================================
+   FINITION PREMIUM (agent visuels) : une seule couche, à la fin du fichier.
+   Écrite avec des propriétés logiques (inline-start / inline-end) pour
+   servir à l'identique en français (LTR) et en arabe (RTL).
+   Jetons : voir :root en haut du fichier.
+   ===================================================================== */
+
+/* --- Base --- */
+html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { text-rendering: optimizeLegibility; font-variant-numeric: lining-nums; }
+::selection { background: var(--or); color: var(--encre); }
+img { max-width: 100%; }
+p { text-wrap: pretty; }
+
+/* Focus visible partout, clair sur les fonds foncés */
+:is(a, button, input, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--caramel); outline-offset: 3px; border-radius: 6px; }
+:is(.ouverture, .soins, .rdv-texte, .conf-haut) :is(a, button):focus-visible { outline-color: var(--or); }
+.pilule:focus-visible, .carte-lien:focus-visible, .formulaire button:focus-visible, .conf-retour:focus-visible { border-radius: var(--rayon-pilule); }
+.soins-liste a:focus-visible { outline-offset: -2px; border-radius: var(--rayon-petit); }
+
+/* --- Grille : même largeur et même alignement pour toutes les sections --- */
+main > .bloc:not(.large), .large { max-width: var(--largeur-max); margin-inline: auto; }
+.bloc { margin-top: var(--esp-bloc); padding-inline: var(--gouttiere); }
+/* sections sans fond : les cartes s'alignent sur les bords des blocs, le texte sur leur texte */
+.technos, .venir, .selection { padding-inline: 0; }
+.cure-tete, .tarifs-tete, .selection h2#selection-titre, .venir > div:first-child { padding-inline: var(--gouttiere); }
+.venir > div:last-child { padding-inline-end: var(--gouttiere); }
+.cure, .tarifs { padding-block: var(--esp-section) calc(var(--esp-section) * .6); }
+.tarifs { padding-top: var(--esp-section) !important; }
+
+/* --- Échelle typographique --- */
+.selection h2#selection-titre, .soins-tete h2, .medecin-identite h2, .cure .cure-tete h2, .tarifs-tete h2, .rdv-texte h2, .venir h2 {
+  font-family: var(--police-titre); font-weight: 500; text-transform: none; letter-spacing: -.025em;
+  font-size: var(--fs-h2); line-height: 1.04; text-wrap: balance; }
+.studio-texte h2 { font-family: var(--police-titre); font-size: var(--fs-h2-grand); line-height: 1; }
+.soins-tete h2, .rdv-texte h2 { color: var(--beige); }
+.rdv-texte h2 { font-weight: 400; }
+.venir h2 { margin-bottom: var(--esp-l); }
+.medecin-identite h2 { margin-top: var(--esp-s); }
+
+/* Surtitres : petites capitales espacées, précédées d'un filet caramel */
+.cure-sur, .studio-sur, .medecin-identite > p {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: var(--fs-surtitre); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--caramel); }
+:is(.cure-sur, .studio-sur, .medecin-identite > p)::before { content: ""; width: 28px; height: 1px; background: currentColor; flex: none; }
+.cure-tete, .tarifs-tete { justify-items: start; gap: var(--esp-m); }
+
+/* Paragraphes d'introduction */
+.cure .cure-tete > p:last-child, .tarifs-tete > p:last-child, .studio-texte > p:not(.studio-sur), .medecin-texte .doux {
+  font-size: var(--fs-intro); line-height: 1.65; max-width: 54ch; color: var(--doux); }
+.soins-tete p { font-size: var(--fs-intro); line-height: 1.6; color: var(--texte-sur-fonce); }
+.rdv-texte p { font-size: var(--fs-intro); line-height: 1.55; }
+
+/* --- Boutons : survol, appui, focus, sans décalage de mise en page --- */
+.pilule, .carte-lien, .formulaire button, .conf-retour {
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color var(--duree) var(--ease), color var(--duree) var(--ease), border-color var(--duree) var(--ease),
+              box-shadow var(--duree) var(--ease), transform var(--duree-rapide) var(--ease); }
+.pilule { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; line-height: 1.25; text-align: center; }
+.pilule.pleine, .pilule.pleine:hover { gap: 12px; }
+.carte-lien, .carte-lien:hover { gap: 10px; min-height: 46px; }
+:is(.pilule, .carte-lien) > span[aria-hidden] { display: inline-block; transition: transform var(--duree) var(--ease); }
+@media (hover: hover) {
+  .pilule:hover, .carte-lien:hover, .formulaire button:not([disabled]):hover { transform: translateY(-1px); box-shadow: var(--ombre-bouton); }
+  :is(.pilule, .carte-lien):hover > span[aria-hidden] { transform: translateX(calc(4px * var(--sens))); }
+}
+.pilule:active, .carte-lien:active, .formulaire button:not([disabled]):active, .conf-retour:active { transform: translateY(0) scale(.98); box-shadow: none; transition-duration: 80ms; }
+.pilule.blanche { box-shadow: 0 10px 30px -14px rgba(20, 14, 10, .6); }
+.pilule.blanche:hover { background: var(--beige); }
+.pilule.contour { border-width: 1px; }
+.pilule.pleine:hover { background: var(--caramel); border-color: var(--caramel); color: var(--blanc); }
+
+/* --- Images : cadrage, léger zoom au survol (souris uniquement) --- */
+.cartes3d article .cadre3d { box-shadow: var(--ombre-carte); }
+.carte-soin img, .studio-photo img { transition: transform 1.4s var(--ease); }
+.studio-photo { overflow: hidden; border-radius: var(--rayon-carte); isolation: isolate; }
+.studio-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(42, 33, 27, .08); background: linear-gradient(to top, rgba(31, 23, 18, .28), rgba(31, 23, 18, 0) 38%); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carte-soin:hover img { transform: scale(1.035); }
+  .studio:hover .studio-photo img { transform: scale(1.03); }
+}
+/* pastilles posées sur les photos : opaques, sans flou (pas d'effet verre) */
+.carte-reperes li { background: rgba(31, 23, 18, .42); border-color: rgba(245, 236, 226, .32); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.studio-badge { z-index: 1; left: auto; right: auto; inset-inline-start: 18px; background: var(--beige); backdrop-filter: none; -webkit-backdrop-filter: none; font-size: 13px; letter-spacing: .01em; }
+.carte-infos .carte-tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #FFE9D4; text-shadow: 0 1px 10px rgba(20, 14, 10, .6); }
+/* voile un peu plus dense sous le texte : lisible même sur la partie claire des photos */
+.carte-infos { background: linear-gradient(to top, rgba(31, 23, 18, .94) 0%, rgba(31, 23, 18, .8) 42%, rgba(31, 23, 18, .4) 72%, rgba(31, 23, 18, 0) 100%); }
+
+/* --- Tous les soins --- */
+.soins { padding-block: var(--esp-section); }
+.soin-num { color: var(--or); opacity: .85; font-variant-numeric: tabular-nums; }
+.soin-desc { color: var(--texte-sur-fonce); }
+
+/* --- Médecin : deux colonnes séparées par un filet --- */
+.medecin { padding-block: var(--esp-section); }
+.medecin-texte h3 { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.01em; }
+@media (min-width: 900px) {
+  .medecin { flex-wrap: nowrap; }
+  .medecin-texte { border-inline-start: 1px solid var(--trait); padding-inline-start: clamp(32px, 4vw, 64px); }
+}
+
+/* --- Cartes (Onda / Wonder, tarifs, offres) : même famille de surfaces --- */
+.cure .appareil, .tarifs .prix, .horaires { border: 1px solid var(--ligne); box-shadow: var(--ombre-carte); }
+.cure .appareil { border-radius: var(--rayon-carte); }
+.cure .appareil::before { height: 3px; background: linear-gradient(90deg, var(--caramel), var(--or)); }
+.zones li, .bienfaits li { background: var(--beige); border-color: var(--trait); }
+.cure-reperes li { border: 1px solid rgba(217, 198, 176, .55); }
+.cure .precaution { background: #F1E4D6; border-color: rgba(138, 85, 34, .28); color: var(--encre); }
+.cure .precaution span { max-width: 95ch; }
+
+/* Offres Pilates / coaching */
+.offre { border: 1px solid rgba(217, 198, 176, .6); transition: border-color var(--duree) var(--ease), transform var(--duree) var(--ease), box-shadow var(--duree) var(--ease); }
+.offre-top { border-color: var(--encre); box-shadow: 0 18px 36px -24px rgba(42, 33, 27, .7); }
+.offre strong { font-variant-numeric: lining-nums tabular-nums; }
+.offre-badge { left: auto; right: auto; inset-inline-end: 12px; letter-spacing: .02em; box-shadow: 0 4px 10px -4px rgba(42, 33, 27, .4); }
+@media (hover: hover) { .offre:not(.offre-top):hover { border-color: var(--caramel); } }
+
+/* Tarifs */
+.tarifs-grille { gap: var(--esp-l); margin-top: clamp(32px, 4vw, 56px); }
+.tarifs .prix { padding: clamp(22px, 2.6vw, 32px); border-radius: var(--rayon-carte); }
+@media (hover: hover) { .tarifs .prix:hover { transform: translateY(-3px); box-shadow: var(--ombre-haute); } }
+@media (hover: none) { .tarifs .prix:hover { transform: none; } }
+.prix-tete { margin-bottom: var(--esp-m); }
+.prix-ico { border: 1px solid rgba(217, 198, 176, .6); }
+.tarifs .prix dl > div { flex-wrap: wrap; row-gap: 4px; }
+.tarifs .prix dt { flex: 1 1 12ch; min-width: 0; }
+.tarifs .prix dd { margin-inline-start: auto; font-variant-numeric: lining-nums tabular-nums; }
+.tarifs .prix dl > div.prix-top { box-shadow: 0 16px 30px -22px rgba(42, 33, 27, .8); }
+.tarifs .prix dt small { margin-top: 2px; }
+.tarifs .note { border-radius: var(--rayon-petit); line-height: 1.45; }
+
+/* --- Rendez-vous : étapes numérotées et formulaire plus fin --- */
+.rdv { padding-block: var(--esp-section); }
+.rdv-texte ol { list-style: none; padding: 0; margin: 4px 0 0; counter-reset: etape; display: grid; gap: 14px; max-width: 46ch; }
+.rdv-texte ol li { position: relative; counter-increment: etape; padding-inline-start: 46px; margin: 0; min-height: 30px; line-height: 1.5; padding-top: 3px; }
+.rdv-texte ol li::before { content: counter(etape); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--encre); background: var(--or); font-variant-numeric: tabular-nums; }
+.rdv-texte > a { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.formulaire { border-radius: var(--rayon-carte); gap: 18px 16px; padding: clamp(22px, 3vw, 40px); box-shadow: 0 40px 80px -40px rgba(10, 6, 3, .55); }
+.champ { gap: 8px; }
+.champ label { font-size: 13.5px; font-weight: 600; letter-spacing: .01em; color: var(--encre); }
+.champ input, .champ select { background-color: var(--fond-champ); border: 1px solid var(--trait); border-radius: var(--rayon-champ); height: 52px; min-height: 52px; padding-inline: 16px;
+  transition: border-color var(--duree-rapide) var(--ease), box-shadow var(--duree-rapide) var(--ease), background-color var(--duree-rapide) var(--ease); }
+.champ select { padding-inline-end: 40px; }
+.champ input::placeholder { color: rgba(90, 74, 62, .72); opacity: 1; }
+@media (hover: hover) { .champ input:hover, .champ select:hover { border-color: #C4A98B; } }
+.champ input:focus, .champ select:focus, .champ input:focus-visible, .champ select:focus-visible {
+  outline: none; border-color: var(--caramel); background-color: var(--blanc); box-shadow: 0 0 0 4px rgba(138, 85, 34, .14); }
+.champ input:user-invalid, .champ select:user-invalid { border-color: var(--erreur); box-shadow: 0 0 0 3px rgba(160, 58, 30, .1); }
+.accord { align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: var(--rayon-champ); background: var(--fond-champ); border: 1px solid rgba(217, 198, 176, .6); cursor: pointer; line-height: 1.5; }
+.accord input { width: 20px; height: 20px; margin: 2px 0 0; cursor: pointer; }
+.formulaire button { min-height: 56px; margin-top: 4px; letter-spacing: .01em; }
+.formulaire button:not([disabled]):hover { background: var(--caramel); }
+.formulaire button[disabled] { opacity: .55; cursor: progress; }
+.confidentialite { line-height: 1.55; }
+.confidentialite a { text-underline-offset: 3px; }
+.message { border: 1px solid transparent; }
+.message.erreur { border-color: rgba(138, 46, 23, .2); }
+.message.succes { border-color: rgba(30, 92, 56, .2); }
+
+/* --- Venir à la clinique --- */
+.venir { padding-block: var(--esp-section) var(--esp-xl); }
+.venir h3 { font-size: var(--fs-surtitre); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: var(--esp-l) 0 var(--esp-xs); }
+.numeros li + li { margin-top: 2px; }
+.numeros a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(20px, 2.2vw, 24px); transition: color var(--duree) var(--ease); }
+.lien { text-decoration-thickness: 1px; transition: color var(--duree) var(--ease); }
+.lien:hover { color: var(--caramel); }
+.venir .lien, .reseaux a { display: inline-flex; align-items: center; min-height: 44px; }
+.reseaux { gap: 28px; }
+.horaires { border-radius: var(--rayon-carte); border-collapse: separate; border-spacing: 0; }
+.horaires th, .horaires td { padding: 15px 24px; border-bottom-color: var(--sable); }
+.horaires tr.aujourdhui th, .horaires tr.aujourdhui td { background: var(--encre); color: var(--beige); }
+.horaires tr.aujourdhui td { color: var(--or); }
+
+/* --- Pied de page --- */
+.pied { max-width: var(--largeur-max); margin: var(--esp-xl) auto 0; padding: 28px var(--gouttiere) 20px; border-top: 1px solid var(--trait); align-items: center; font-size: 14px; }
+.pied a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.pied a:hover { color: var(--caramel); }
+
+/* --- Page confidentialité --- */
+.conf-page h1 { font-family: var(--police-titre); text-transform: none; font-weight: 500; letter-spacing: -.025em; }
+.conf-page h2 { font-family: var(--police-titre); font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); }
+.conf-page .encadre { border: 1px solid var(--ligne); }
+
+/* --- Apparition au défilement : les éléments d'une section arrivent en cascade.
+       anim3d.js n'ajoute .prof3d que si le mouvement est autorisé. --- */
+@keyframes cc-monte { from { opacity: 0; transform: translateY(22px); } }
+.prof3d.vu :is(.tarifs-grille > .prix, .offres > .offre, .soins-liste > li, .formulaire, .cure-reperes > li, .horaires) {
+  animation: cc-monte .9s var(--ease) backwards; animation-delay: calc(.12s + var(--rang, 0) * 70ms); }
+:is(.tarifs-grille > .prix, .offres > .offre, .soins-liste > li, .cure-reperes > li):nth-child(2) { --rang: 1; }
+:is(.tarifs-grille > .prix, .offres > .offre, .soins-liste > li, .cure-reperes > li):nth-child(3) { --rang: 2; }
+:is(.tarifs-grille > .prix, .offres > .offre, .soins-liste > li, .cure-reperes > li):nth-child(4) { --rang: 3; }
+:is(.tarifs-grille > .prix, .offres > .offre, .soins-liste > li, .cure-reperes > li):nth-child(5) { --rang: 4; }
+:is(.tarifs-grille > .prix, .offres > .offre, .soins-liste > li, .cure-reperes > li):nth-child(6) { --rang: 5; }
+.formulaire { --rang: 2; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .carte-soin img, .studio-photo img { transform: none !important; }
+}
+
+/* --- Téléphone --- */
+@media (max-width: 760px) {
+  .studio { padding-block: clamp(20px, 5vw, 40px) clamp(32px, 8vw, 48px); padding-inline: clamp(16px, 4vw, 24px); }
+  .studio-texte { gap: 16px; }
+  .medecin-texte { gap: 14px; }
+}
+@media (max-width: 720px) {
+  .liens a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .nav .tel { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 560px) {
+  :root { --gouttiere: 20px; }
+  .studio-texte .pilule, .medecin-texte .pilule, .boutons .pilule { width: 100%; padding-inline: 18px; font-size: 15.5px; }
+  .studio-texte, .medecin-texte { justify-items: stretch; }
+  .studio-texte > :not(.pilule) { justify-self: start; }
+  .studio-texte .offres { justify-self: stretch; }
+  .carte-lien { padding: 12px 18px; }
+  .offre { padding: 16px; }
+  .tarifs .prix dl > div { padding-inline: 12px; }
+  .tarifs .prix dd { font-size: 21px; }
+  .rdv-texte ol li { padding-inline-start: 42px; }
+  .formulaire { padding: 20px 18px 22px; }
+  .horaires th, .horaires td { padding: 14px 18px; }
+  .pied { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+/* « Meilleur prix » reste visible sur petit écran, posé au-dessus du prix */
+@media (max-width: 420px) {
+  .prix-badge { display: inline-block; font-size: 10px; padding: 3px 8px; }
+  .tarifs .prix-top dd { flex-direction: column; align-items: flex-end; gap: 4px; }
+}
+
+/* FAQ (ajout intégration) */
+.faq .tarifs-tete { max-width: 860px; }
+.faq-liste { justify-self: stretch; border-top: 1px solid var(--ligne); }
+.faq details { border-bottom: 1px solid var(--ligne); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--esp-m);
+  padding-block: var(--esp-m); min-height: 44px; font-weight: 600; font-size: var(--fs-texte); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--caramel); font-size: 1.4em; line-height: 1; flex: none; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { color: var(--doux); padding-block-end: var(--esp-m); max-width: 68ch; line-height: 1.65; }
+.faq summary:focus-visible { outline: 2px solid var(--caramel); outline-offset: 4px; border-radius: 6px; }
+.champ small { font-size: 13px; color: var(--doux); }
+
+/* ===== HORAIRES DU HÉROS : posées sur la vidéo, comme un générique ===== */
+.ouverture .carte-horaires {
+  background: none; box-shadow: none; border: 0; border-radius: 0;
+  color: #fff7ef; min-width: 0; gap: 6px;
+  padding: 2px 0; padding-inline-start: 22px;
+  border-inline-start: 1px solid rgba(232, 173, 114, .55);
+  text-shadow: 0 1px 18px rgba(20, 14, 10, .55);
+  animation: horaires-entree 1.4s var(--ease, ease) .5s both;
+}
+.ouverture .carte-horaires .petit {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; letter-spacing: .02em; color: rgba(255, 238, 222, .82);
+}
+.ouverture .carte-horaires .petit:last-child { color: rgba(255, 238, 222, .62); }
+.ouverture .carte-horaires .grand {
+  font-family: var(--police-titre, serif); font-weight: 400;
+  font-size: clamp(34px, 3.4vw, 48px); line-height: 1; letter-spacing: -.02em;
+  color: #fff; margin-block: 2px 4px;
+}
+.ouverture .pastille { position: relative; width: 7px; height: 7px; margin: 0; flex: none; background: rgba(255,238,222,.6); }
+.ouverture .pastille.ouvert { background: #8fd6a6; }
+.ouverture .pastille.ferme { background: #e39a7d; }
+.ouverture .pastille.ouvert::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 1px solid rgba(143, 214, 166, .7); animation: horaires-souffle 2.8s ease-out infinite;
+}
+@keyframes horaires-souffle { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes horaires-entree { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) {
+  .ouverture .carte-horaires {
+    flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 2px;
+    width: 100%; padding: 14px 0 0; border-inline-start: 0;
+    border-top: 1px solid rgba(232, 173, 114, .4);
+  }
+  .ouverture .carte-horaires .grand { font-size: 28px; order: -1; margin: 0; }
+  .ouverture .carte-horaires .petit:last-child { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ouverture .carte-horaires, .ouverture .pastille.ouvert::after { animation: none; }
+}
+.ouverture .carte-horaires { position: relative; isolation: isolate; }
+.ouverture .carte-horaires::before {
+  content: ""; position: absolute; z-index: -1; inset: -40px -60px -40px -50px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(28, 20, 15, .62) 35%, rgba(28, 20, 15, 0));
+}
+.ouverture .carte-horaires .petit:last-child { display: block; color: rgba(255, 238, 222, .74); }
+.ouverture .carte-horaires sup { font-size: .7em; line-height: 0; }
+@media (max-width: 860px) { .ouverture .carte-horaires::before { inset: -20px -30px; } }

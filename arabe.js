@@ -22,11 +22,11 @@
       var heure = parseInt(v.hour, 10) % 24;
       var ouvert = jour >= 1 && jour <= 6 && heure >= 8 && heure < 20;
       var texte;
-      if (ouvert) texte = "مفتوح حتى الساعة 20:00";
-      else if (jour >= 1 && jour <= 6 && heure < 8) texte = "مغلق، يفتح على الساعة 8:00";
-      else if (jour === 6 || jour === 0 && heure < 24 && jour !== 0) texte = "مغلق، يفتح يوم الاثنين على الساعة 8:00";
-      else if (jour === 0) texte = "مغلق، يفتح يوم الاثنين على الساعة 8:00";
-      else texte = "مغلق، يفتح غدًا على الساعة 8:00";
+      if (ouvert) texte = "مفتوح حتى الساعة \u206620:00\u2069";
+      else if (jour >= 1 && jour <= 6 && heure < 8) texte = "مغلق، يفتح على الساعة \u20668:00\u2069";
+      else if (jour === 6 || jour === 0 && heure < 24 && jour !== 0) texte = "مغلق، يفتح يوم الاثنين على الساعة \u20668:00\u2069";
+      else if (jour === 0) texte = "مغلق، يفتح يوم الاثنين على الساعة \u20668:00\u2069";
+      else texte = "مغلق، يفتح غدًا على الساعة \u20668:00\u2069";
       document.getElementById('etat').textContent = texte;
       document.getElementById('pastille').classList.add(ouvert ? 'ouvert' : 'ferme');
       var ligne = document.querySelector('#horaires tr[data-jour="' + jour + '"]');
@@ -82,9 +82,9 @@
       marquer([]); info.textContent = '';
       var v = date.value;
       if (!AGENDA_URL || !v || v < date.min) return;
-      if (estDimanche(v)) { info.textContent = 'العيادة مغلقة يوم الأحد.'; return; }
+      if (estDimanche(v)) { info.textContent = 'العيادة مغلقة يوم الأحد. اختر يومًا من الاثنين إلى السبت.'; return; }
       var n = ++demande;
-      info.textContent = 'جارٍ التحقق من الساعات المتاحة';
+      info.textContent = 'جارٍ التحقق من الساعات المتاحة…';
       fetch(AGENDA_URL + '?date=' + encodeURIComponent(v))
         .then(function (r) { return r.json(); })
         .then(function (r) {
@@ -97,7 +97,7 @@
           var pris = marquer(r.ok ? r.occupes : []);
           info.textContent = pris === 0 ? 'كل الساعات متاحة في هذا اليوم.'
             : pris >= total ? 'هذا اليوم محجوز بالكامل. اختر يومًا آخر.'
-            : 'الساعات التي تحمل عبارة « محجوز » غير متاحة.';
+            : 'الساعات المشار إليها بـ«محجوز» غير متاحة.';
         })
         .catch(function () {
           if (n === demande) info.textContent = "تعذّر التحقق من الساعات المتاحة. سنؤكد لك الساعة عبر الهاتف.";
@@ -117,17 +117,17 @@
       };
       if (!d.nom) return dire('أدخل اسمك ولقبك.', 'erreur');
       if (d.telephone.replace(/\D/g, '').length < 8) return dire('أدخل رقم هاتف صحيحًا يتكوّن من 8 أرقام على الأقل.', 'erreur');
-      if (!d.soin) return dire('اختر العلاج.', 'erreur');
+      if (!d.soin) return dire('اختر العلاج (أو «لم أقرر بعد»).', 'erreur');
       if (!d.date) return dire('اختر اليوم.', 'erreur');
       if (d.date < date.min) return dire('هذا اليوم قد مضى. اختر تاريخًا قادمًا.', 'erreur');
       if (estDimanche(d.date)) return dire('العيادة مغلقة يوم الأحد. اختر يومًا من الاثنين إلى السبت.', 'erreur');
-      if (!d.heure) return dire('اختر ساعة متاحة بين 8:00 و19:30.', 'erreur');
+      if (!d.heure) return dire('اختر ساعة متاحة بين \u20668:00\u2069 و\u206619:30\u2069.', 'erreur');
       if (!document.getElementById('rdv-accord').checked) return dire('ضع علامة في الخانة لقبول مكالمة التأكيد.', 'erreur');
 
       var p = d.date.split('-');
       var jour = p[2] + '/' + p[1] + '/' + p[0];
 
-      bouton.disabled = true; bouton.textContent = 'جارٍ الإرسال';
+      bouton.disabled = true; bouton.textContent = 'جارٍ الإرسال…';
       d.site_web = form.site_web ? form.site_web.value : '';
       d.duree = String(Date.now() - ouvertA);
       fetch(AGENDA_URL, { method: 'POST', body: new URLSearchParams(d) })
@@ -135,7 +135,7 @@
         .then(function (r) {
           if (r.ok) {
             form.reset(); marquer([]); info.textContent = '';
-            dire('تم إرسال طلبك. سنتصل بك على الرقم \u2066' + d.telephone + '\u2069 لتأكيد موعدك يوم \u2066' + jour + '\u2069 على الساعة \u2066' + d.heure.replace('h', ':') + '\u2069.', 'succes');
+            dire('شكرًا، تم إرسال طلبك. سنتصل بك على الرقم \u2066' + d.telephone + '\u2069 لتأكيد الموعد يوم \u2066' + jour + '\u2069 على الساعة \u2066' + d.heure.replace('h', ':') + '\u2069.', 'succes');
           } else if (r.raison === 'pris') {
             chargerDispos();
             dire('تم حجز هذه الساعة للتوّ. اختر ساعة أخرى.', 'erreur');
@@ -148,7 +148,7 @@
           }
         })
         .catch(function () {
-          dire('لم يُرسل الطلب. تحقّق من اتصالك بالإنترنت وأعد المحاولة، أو اتصل بنا على \u2066+216 92 595 716\u2069.', 'erreur');
+          dire('تعذّر إرسال الطلب. تحقّق من اتصالك بالإنترنت وأعد المحاولة، أو اتصل بنا على \u2066+216 92 595 716\u2069.', 'erreur');
         })
         .then(function () { bouton.disabled = false; bouton.textContent = 'أرسل طلبي'; });
     });

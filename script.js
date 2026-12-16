@@ -70,9 +70,9 @@
       marquer([]); info.textContent = '';
       var v = date.value;
       if (!AGENDA_URL || !v || v < date.min) return;
-      if (estDimanche(v)) { info.textContent = 'La clinique est fermée le dimanche.'; return; }
+      if (estDimanche(v)) { info.textContent = 'La clinique est fermée le dimanche. Choisissez un jour du lundi au samedi.'; return; }
       var n = ++demande;
-      info.textContent = 'Vérification des heures libres';
+      info.textContent = 'Vérification des heures libres…';
       fetch(AGENDA_URL + '?date=' + encodeURIComponent(v))
         .then(function (r) { return r.json(); })
         .then(function (r) {
@@ -85,7 +85,7 @@
           var pris = marquer(r.ok ? r.occupes : []);
           info.textContent = pris === 0 ? 'Toutes les heures sont libres ce jour-là.'
             : pris >= total ? 'Ce jour est complet. Choisissez un autre jour.'
-            : 'Les heures marquées « complet » sont déjà prises.';
+            : 'Les heures marquées « complet » sont déjà réservées.';
         })
         .catch(function () {
           if (n === demande) info.textContent = "Les heures libres n'ont pas pu être vérifiées. Nous confirmerons l'heure par téléphone.";
@@ -105,7 +105,7 @@
       };
       if (!d.nom) return dire('Indiquez votre nom et votre prénom.', 'erreur');
       if (d.telephone.replace(/\D/g, '').length < 8) return dire('Indiquez un numéro de téléphone valide, avec au moins 8 chiffres.', 'erreur');
-      if (!d.soin) return dire('Choisissez un soin.', 'erreur');
+      if (!d.soin) return dire('Choisissez un soin (ou « Je ne sais pas encore »).', 'erreur');
       if (!d.date) return dire('Choisissez un jour.', 'erreur');
       if (d.date < date.min) return dire('Ce jour est déjà passé. Choisissez une date à venir.', 'erreur');
       if (estDimanche(d.date)) return dire('La clinique est fermée le dimanche. Choisissez un jour du lundi au samedi.', 'erreur');
@@ -115,7 +115,7 @@
       var p = d.date.split('-');
       var jour = p[2] + '/' + p[1] + '/' + p[0];
 
-      bouton.disabled = true; bouton.textContent = 'Envoi en cours';
+      bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
       d.site_web = form.site_web ? form.site_web.value : '';
       d.duree = String(Date.now() - ouvertA);
       fetch(AGENDA_URL, { method: 'POST', body: new URLSearchParams(d) })
@@ -123,12 +123,12 @@
         .then(function (r) {
           if (r.ok) {
             form.reset(); marquer([]); info.textContent = '';
-            dire('Demande envoyée. Nous vous appelons au ' + d.telephone + ' pour confirmer votre rendez-vous du ' + jour + ' à ' + d.heure + '.', 'succes');
+            dire('Merci, votre demande est bien envoyée. Nous vous appelons au ' + d.telephone + ' pour confirmer le rendez-vous du ' + jour + ' à ' + d.heure + '.', 'succes');
           } else if (r.raison === 'pris') {
             chargerDispos();
-            dire("Cette heure vient d'être prise. Choisissez une autre heure.", 'erreur');
+            dire("Cette heure vient d'être réservée. Choisissez-en une autre.", 'erreur');
           } else if (r.raison === 'limite') {
-            dire("Plusieurs demandes ont déjà été envoyées avec ce numéro ou en ce moment. Pour réserver, appelez le +216 92 595 716.", 'erreur');
+            dire("Plusieurs demandes ont déjà été envoyées avec ce numéro ou en ce moment. Pour réserver, appelez-nous au +216 92 595 716.", 'erreur');
           } else if (r.raison === 'date') {
             dire("Choisissez un jour dans les 60 prochains jours.", 'erreur');
           } else {
@@ -136,7 +136,7 @@
           }
         })
         .catch(function () {
-          dire("La demande n'est pas partie. Vérifiez votre connexion et réessayez, ou appelez le +216 92 595 716.", 'erreur');
+          dire("La demande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez, ou appelez le +216 92 595 716.", 'erreur');
         })
         .then(function () { bouton.disabled = false; bouton.textContent = 'Envoyer ma demande'; });
     });

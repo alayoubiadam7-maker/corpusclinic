@@ -1,0 +1,151 @@
+/* Reformer 3D de Corpus Clinic (section Pilates) */
+.reformer3d {
+  --r3d-fond: var(--encre, #2A211B);
+  --r3d-texte: var(--beige, #F5ECE2);
+  --r3d-doux: #cdbba8;
+  --r3d-accent: var(--clair, #ffdec3);
+  --r3d-caramel: #c8915c;
+  background: var(--r3d-fond);
+  color: var(--r3d-texte);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  grid-template-areas: "scene tete" "scene info" "scene note";
+  grid-template-rows: auto 1fr auto;
+  gap: 20px clamp(24px, 3.5vw, 48px);
+  align-items: start;
+  overflow: hidden;
+}
+.r3d-tete { grid-area: tete; display: grid; gap: 10px; }
+.r3d-sur { margin: 0; color: var(--r3d-caramel); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+.r3d-titre {
+  margin: 0; font-family: "Times New Roman", Times, serif; font-weight: 500;
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.04; letter-spacing: -.025em; color: var(--r3d-texte);
+  text-transform: none; text-wrap: balance;
+}
+[dir="rtl"] .r3d-titre { font-family: Amiri, "Times New Roman", serif; letter-spacing: 0; line-height: 1.25; }
+.r3d-intro { margin: 0; color: var(--r3d-doux); font-size: 16px; }
+
+/* Scène : canevas 3D, dessin de secours, points */
+.r3d-scene {
+  grid-area: scene; position: relative; margin: 0; min-height: 300px;
+  aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 50% 38%, rgba(255, 222, 195, .16), rgba(255, 222, 195, 0) 62%),
+    linear-gradient(180deg, #3a2e25 0%, #2f251e 62%, #261e18 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 222, 195, .08);
+}
+.r3d-toile { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .8s ease; touch-action: pan-y; cursor: grab; outline: none; }
+.r3d-toile:active { cursor: grabbing; }
+.r3d-toile canvas { display: block; width: 100% !important; height: 100% !important; }
+.r3d-toile:focus-visible { box-shadow: inset 0 0 0 3px var(--r3d-accent); border-radius: 22px; }
+.r3d-dessin, .reformer3d.r3d-statique .r3d-points {
+  position: absolute; inset: auto; left: 50%; top: 50%; width: 92%; height: auto; aspect-ratio: 800 / 360;
+  transform: translate(-50%, -50%);
+}
+.r3d-dessin { z-index: 0; transition: opacity .6s ease; }
+.reformer3d.r3d-statique .r3d-points { left: 50%; top: 50%; }
+.reformer3d.r3d-pret .r3d-toile { opacity: 1; }
+.reformer3d.r3d-pret .r3d-dessin { opacity: 0; }
+
+.r3d-points { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.r3d-point {
+  --dx: -22px;
+  position: absolute; left: calc(var(--fx, 50) * 1%); top: calc(var(--fy, 50) * 1%);
+  pointer-events: auto; display: inline-flex; align-items: center; direction: ltr;
+  min-width: 44px; min-height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+  color: var(--r3d-texte); font: inherit; font-size: 14px; font-weight: 600;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) translate(var(--dx), -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+.r3d-point.r3d-gauche { --dx: calc(-100% + 22px); flex-direction: row-reverse; }
+.reformer3d.r3d-pret .r3d-point { left: 0; top: 0; transition: opacity .3s; }
+.r3d-point.r3d-cache { opacity: 0; pointer-events: none; }
+.r3d-num {
+  position: relative; flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin: 7px;
+  border-radius: 50%; background: var(--r3d-texte); color: var(--r3d-fond); font-size: 14px; font-weight: 700;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .6);
+  transition: background .25s, color .25s, transform .25s;
+}
+.r3d-num::before {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 1.5px solid rgba(255, 222, 195, .55); animation: r3d-onde 2.6s ease-out infinite;
+}
+@keyframes r3d-onde { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+.r3d-nom {
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  background: rgba(42, 33, 27, .78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(255, 222, 195, .18);
+  margin-left: -6px;
+}
+.r3d-gauche .r3d-nom { margin-left: 0; margin-right: -6px; }
+.r3d-point:hover .r3d-num, .r3d-point[aria-expanded="true"] .r3d-num { background: var(--r3d-caramel); color: #fff; transform: scale(1.08); }
+.r3d-point[aria-expanded="true"] .r3d-nom { background: var(--r3d-texte); color: var(--r3d-fond); }
+.r3d-point:focus { outline: none; }
+.r3d-point:focus-visible .r3d-num { outline: 3px solid var(--r3d-accent); outline-offset: 3px; }
+
+.r3d-astuce {
+  position: absolute; z-index: 2; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0;
+  padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--r3d-doux);
+  background: rgba(42, 33, 27, .6); pointer-events: none; white-space: nowrap;
+  opacity: 0; transition: opacity .5s;
+}
+.reformer3d.r3d-pret .r3d-astuce { opacity: 1; }
+.reformer3d.r3d-touche .r3d-astuce { opacity: 0; }
+.r3d-pause {
+  position: absolute; z-index: 3; inset-inline-end: 12px; top: 12px; min-height: 40px; padding: 8px 14px;
+  border-radius: 999px; border: 1px solid rgba(255, 222, 195, .35); background: rgba(42, 33, 27, .7);
+  color: var(--r3d-texte); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.r3d-pause:hover { background: rgba(255, 222, 195, .16); }
+.r3d-pause:focus-visible { outline: 3px solid var(--r3d-accent); outline-offset: 2px; }
+
+/* Panneau d'explication */
+.r3d-info { grid-area: info; min-height: 140px; }
+.r3d-vide { margin: 0; padding: 18px 20px; border-radius: 16px; border: 1px dashed rgba(255, 222, 195, .28); color: var(--r3d-doux); font-size: 15px; display: none; }
+.r3d-parties { margin: 0; display: grid; gap: 10px; }
+.r3d-partie { padding: 16px 18px; border-radius: 16px; background: rgba(255, 222, 195, .07); box-shadow: inset 0 0 0 1px rgba(255, 222, 195, .1); }
+.r3d-partie dt { font-weight: 700; color: var(--r3d-texte); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.r3d-partie dt span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--r3d-caramel); color: #fff; font-size: 13px; }
+.r3d-partie dd { margin: 0; color: var(--r3d-doux); font-size: 15px; line-height: 1.55; }
+/* Avec JavaScript : une seule partie affichée à la fois */
+.reformer3d.r3d-js .r3d-vide { display: block; }
+.reformer3d.r3d-js .r3d-partie { display: none; }
+.reformer3d.r3d-js .r3d-info.r3d-choisi .r3d-vide { display: none; }
+.reformer3d.r3d-js .r3d-partie.r3d-actif { display: block; animation: r3d-entree .35s ease both; }
+@keyframes r3d-entree { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Note Tapis / Reformer */
+.r3d-note { grid-area: note; display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid rgba(255, 222, 195, .16); }
+.r3d-note p { margin: 0; font-size: 15px; color: var(--r3d-doux); }
+.r3d-note strong { color: var(--r3d-texte); }
+.r3d-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.r3d-lien { color: var(--r3d-accent); font-weight: 600; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.r3d-lien:hover { color: #fff; }
+.reformer3d .pilule.pleine { background: var(--r3d-texte); color: var(--r3d-fond); border-color: var(--r3d-texte); padding: 14px 24px; }
+.reformer3d .pilule.pleine:hover { background: var(--r3d-accent); }
+.reformer3d a:focus-visible { outline: 3px solid var(--r3d-accent); outline-offset: 3px; border-radius: 999px; }
+
+/* Mode statique (pas de WebGL ou mouvement réduit) : dessin + points fixes */
+.reformer3d.r3d-statique .r3d-toile, .reformer3d.r3d-statique .r3d-astuce, .reformer3d.r3d-statique .r3d-pause { display: none; }
+.r3d-num::before { animation-play-state: running; }
+
+@media (max-width: 980px) {
+  .reformer3d { grid-template-columns: 1fr; grid-template-areas: "tete" "scene" "info" "note"; grid-template-rows: none; }
+  .r3d-scene { aspect-ratio: 4 / 3.4; }
+  .r3d-info { min-height: 0; }
+}
+@media (max-width: 899px) {
+  /* Sur petit écran : seulement les numéros sur la scène, le nom s'affiche dans le panneau */
+  .r3d-nom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; margin: 0; white-space: nowrap; }
+}
+@media (max-width: 520px) {
+  .r3d-scene { aspect-ratio: 4 / 3.3; min-height: 0; border-radius: 18px; }
+  .r3d-dessin, .reformer3d.r3d-statique .r3d-points { width: 96%; }
+  .reformer3d.r3d-statique .r3d-scene { aspect-ratio: 16 / 10; }
+  .r3d-pause { top: 10px; inset-inline-end: 10px; font-size: 12px; padding: 6px 12px; min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r3d-num::before { animation: none; opacity: .6; transform: scale(1.2); }
+  .r3d-toile, .r3d-dessin, .r3d-point, .r3d-astuce { transition: none; }
+  .reformer3d.r3d-js .r3d-partie.r3d-actif { animation: none; }
+}

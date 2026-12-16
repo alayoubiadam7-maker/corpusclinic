@@ -80,7 +80,7 @@
 /* 6. Chaque section arrive en profondeur : elle se redresse et avance quand on la fait défiler */
 .prof3d { transform-origin: 50% 0; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1), opacity .9s ease; }
 .prof3d.vu { will-change: auto; }
-.prof3d.attend { transform: perspective(1600px) rotateX(8deg) translateY(50px); opacity: 0; }
+.prof3d.attend { transform: perspective(1600px) rotateX(4deg) translateY(36px); opacity: 0; }
 .prof3d.vu { transform: none; opacity: 1; }
 
 /* 7. Les cartes Onda et Wonder et la photo de la médecin s'inclinent aussi */
@@ -137,3 +137,12 @@ html, body { overflow-x: clip; }
 }
 /* Le bloc titre remonte un peu dans l'accueil */
 @media (min-width: 861px) { .ouverture-bas { padding-bottom: clamp(60px, 11vh, 120px); } }
+
+/* 12. Finition premium : profondeur plus discrète, ombres chaudes partagées (jetons de style.css / arabe.css) */
+.cartes3d article .cadre3d { border-radius: var(--rayon-carte, 20px); }
+.cartes3d article:hover .cadre3d, .cartes3d article:focus-within .cadre3d { box-shadow: var(--ombre-haute, 0 34px 60px -26px rgba(42, 33, 27, .6)); }
+.appareils.cartes3d .appareil.en-mouvement { box-shadow: var(--ombre-haute, 0 30px 60px -30px rgba(42, 33, 27, .45)); }
+.cartes3d article .reflet3d { background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), rgba(255, 246, 236, .26), transparent 55%); }
+/* sur téléphone la pièce 3D reste petite et ne chevauche pas le titre */
+@media (max-width: 860px) { .piece3d { width: 52px; top: 132px; opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .prof3d, .prof3d.attend { transition: none; } }
