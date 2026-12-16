@@ -800,3 +800,14 @@ main > .bloc:not(.large), .large { max-width: var(--largeur-max); margin-inline:
 .ouverture .carte-horaires .petit:last-child { display: block; color: rgba(255, 238, 222, .74); }
 .ouverture .carte-horaires sup { font-size: .7em; line-height: 0; }
 @media (max-width: 860px) { .ouverture .carte-horaires::before { inset: -20px -30px; } }
+
+/* Horaires à côté des boutons du héros */
+.ouverture .ouverture-texte { max-width: none; }
+.ouverture .ouverture-texte p { max-width: 520px; }
+.ouverture .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 44px; }
+.ouverture .actions .boutons { flex-direction: column; flex-wrap: nowrap; width: auto; }
+.ouverture .actions .carte-horaires { align-self: stretch; justify-content: center; }
+@media (max-width: 860px) {
+  .ouverture .actions { flex-direction: column; align-items: stretch; gap: 22px; }
+  .ouverture .actions .boutons { width: 100%; }
+}
